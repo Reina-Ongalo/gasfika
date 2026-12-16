@@ -1,0 +1,23 @@
+{
+  "_note": "To add a post: upload a .md file to data/posts and add its slug, title, date and summary here (newest first).",
+  "posts": [
+    {
+      "slug": "spot-a-fake-cylinder",
+      "title": "How to spot a fake or underfilled cylinder",
+      "date": "2026-12-14",
+      "summary": "Check the seal, the brand marks and the weight before you accept any refill."
+    },
+    {
+      "slug": "highpoint-morning-route",
+      "title": "New: deliveries from 5 am in Highpoint and Gachororo",
+      "date": "2026-12-10",
+      "summary": "Book tonight and wake up to gas. Our early route now covers Highpoint and Gachororo."
+    },
+    {
+      "slug": "make-gas-last-longer",
+      "title": "Five ways to make your gas last longer",
+      "date": "2026-12-05",
+      "summary": "Small kitchen habits that can add a week to every 6 kg cylinder."
+    }
+  ]
+}

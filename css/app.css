@@ -649,3 +649,12 @@ body.is-admin .sync-pill,body.is-acc .sync-pill,body.is-rider .sync-pill{display
 .sync-card{margin-bottom:16px;border-left:4px solid var(--flame)}.sync-card .acts{margin-top:12px}.sync-bar{height:8px;border-radius:99px;background:#efe9df;overflow:hidden;margin-top:12px}.sync-bar i{display:block;height:100%;width:0;background:var(--flame);transition:width .3s}
 .import-card{margin-bottom:16px}.import-card summary{cursor:pointer;font-weight:700}.import-card textarea{width:100%;margin:8px 0;font-size:14px}.import-prev{margin-top:10px;padding:14px;border-radius:14px;background:var(--soft)}.import-prev .btn{margin-top:10px}
 .moto-check{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.moto-check input{flex:1;min-width:150px}.moto-check .moto-note{width:100%;margin:2px 0 0}
+/* ===== GitHub extras ===== */
+.offline-bar,.notice-bar{position:relative;z-index:120;display:flex;align-items:center;justify-content:center;gap:12px;padding:9px 44px 9px 16px;font:600 13.5px inherit;text-align:center}
+.offline-bar{background:#2b2b2b;color:#fff}.notice-bar{background:linear-gradient(90deg,#ff6a2b,#ff8a3d);color:#fff}
+.notice-x{position:absolute;right:10px;top:50%;transform:translateY(-50%);border:0;background:#ffffff33;color:#fff;width:26px;height:26px;border-radius:50%;font-size:16px;line-height:1;cursor:pointer}
+.ph-card h3{margin:4px 0}.ph-svg{width:100%;height:auto;margin-top:8px}.ph-t{font:600 11px "Plus Jakarta Sans",sans-serif;fill:#8a8378}.ph-line{transition:stroke-dashoffset 1.6s cubic-bezier(.3,.7,.2,1)}
+.ph-leg{display:flex;flex-wrap:wrap;gap:12px;margin:8px 0;font-size:13px;font-weight:600}.ph-leg i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
+.news-wrap{padding:40px 0 70px;max-width:860px}.news-wrap h1{font-size:clamp(30px,5vw,46px);margin:6px 0 20px}
+.news-grid{display:grid;gap:14px}.news-card{display:block;text-decoration:none;color:var(--ink);transition:transform .2s,box-shadow .2s}.news-card:hover{transform:translateY(-2px);box-shadow:0 18px 40px -24px #0006}.news-card h3{margin:6px 0}.news-more{font-weight:700;color:var(--flame);font-size:14px}
+.post-body{margin-top:18px}.post-body h2{font-size:22px;margin:26px 0 8px}.post-body p,.post-body li{font-size:17px;line-height:1.7;color:#2b2b2b}.post-body ul,.post-body ol{padding-left:22px}.post-body .btn{margin-top:22px}

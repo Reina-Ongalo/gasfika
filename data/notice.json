@@ -1,0 +1,6 @@
+{
+  "_note": "Set active to true and write a short message to show a banner at the top of every page. Set active to false to hide it.",
+  "active": false,
+  "message": "Rain delays in Kalimoni today. Orders may take a little longer.",
+  "until": "2026-12-31"
+}

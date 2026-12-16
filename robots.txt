@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://reina-ongalo.github.io/gasfika/sitemap.xml

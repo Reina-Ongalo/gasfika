@@ -47,7 +47,7 @@ const DEFAULT_SHOP = {
     passHash:'ac8329b674dd327977742f05ae1cd7c00961151995aebe3f6e12f34b623e7083',
     priceDate:'15 Dec 2026', tradeIn:150, tips:[0,20,50,100],
     ptsPerKg:1, earlyBonus:5, redeemPts:50, redeemKsh:100, tierMoto:30, tierJiko:100,
-    siteUrl:'https://mga-web90.github.io/gasfika/',
+    siteUrl:'https://reina-ongalo.github.io/gasfika/',
     callShow:'0111 699 2961', riderFee:100, openTime:'05:00', closeTime:'22:30',
     accHash:'a0292de1806bf33e2f46c83a89040962e78ab8011d3bdc8817c158d9ef04c1db', recHash:'3e1263473ee918ca2d3ae978ba1556947402a73ed945370a87c2584f454c2863', openingCash:50000, growth:8
   },
