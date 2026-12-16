@@ -40,7 +40,7 @@ const DEFAULT_SHOP = {
     {id:'r3', name:'Dennis Kiprotich', phone:'0712 660 903', plate:'KMFQ 903L', active:true, pin:'9035'}
   ],
   settings: {
-    wa:'2541116992961', waShow:'0111 699 2961', till:'842 3971',
+    wa:'254743353554', waShow:'0743 353 554', till:'842 3971',
     swapFee:300, emergencyFee:150, emergencyMins:20, safetyFee:100,
     groupMin:3, groupDiscount:50, subDiscount:3, bizDiscount:4,
     loyaltyEvery:6, loyaltyReward:200, referral:50,
@@ -48,7 +48,7 @@ const DEFAULT_SHOP = {
     priceDate:'15 Dec 2026', tradeIn:150, tips:[0,20,50,100],
     ptsPerKg:1, earlyBonus:5, redeemPts:50, redeemKsh:100, tierMoto:30, tierJiko:100,
     siteUrl:'https://reina-ongalo.github.io/gasfika/',
-    callShow:'0111 699 2961', riderFee:100, openTime:'05:00', closeTime:'22:30',
+    callShow:'0743 353 554', riderFee:100, openTime:'05:00', closeTime:'22:30',
     accHash:'a0292de1806bf33e2f46c83a89040962e78ab8011d3bdc8817c158d9ef04c1db', recHash:'3e1263473ee918ca2d3ae978ba1556947402a73ed945370a87c2584f454c2863', openingCash:50000, growth:8
   },
   priceHistory: {

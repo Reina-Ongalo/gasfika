@@ -34,10 +34,13 @@ let SHOP = (() => {
   if (!saved) return base;
   return { ...base, ...saved, settings: { ...base.settings, ...(saved.settings || {}) } };
 })();
+/* WhatsApp number corrected (old one had an extra digit) */
+function fixWaNumber() { const s = SHOP.settings; if (s.wa === '2541116992961' || s.waShow === '0111 699 2961') { s.wa = '254743353554'; s.waShow = '0743 353 554'; s.callShow = '0743 353 554'; saveShop(); return true; } return false; }
 if (!SHOP.settings.v13) { SHOP.settings.emergencyMins = 20; SHOP.settings.v13 = true; }
 if (!SHOP.settings.v16) { for (const id of ['cooker2', 'lighter']) { const d = DEFAULT_SHOP.accessories.find(x => x.id === id), a = SHOP.accessories.find(x => x.id === id); if (a && d && !a.photo) Object.assign(a, { photo: d.photo, name: d.name, note: d.note }); } SHOP.settings.v16 = true; try { localStorage.setItem('gf_shop', JSON.stringify(SHOP)); } catch {} }
 if (!SHOP.settings.v15) { for (const d of DEFAULT_SHOP.accessories) { const a = SHOP.accessories.find(x => x.id === d.id); if (!a) SHOP.accessories.splice(DEFAULT_SHOP.accessories.indexOf(d), 0, structuredClone(d)); else if (!a.photo) { a.photo = d.photo; a.name = d.name; a.note = d.note; } } SHOP.settings.v15 = true; try { localStorage.setItem('gf_shop', JSON.stringify(SHOP)); } catch {} }
 const saveShop = () => { store.set('gf_shop', SHOP); if (typeof syncKick === 'function') syncKick(); };
+fixWaNumber();
 const nbo = () => new Date(Date.now() + (180 + new Date().getTimezoneOffset()) * 6e4);
 const S = () => SHOP.settings;
 const P = sku => SHOP.products.find(p => p.sku === sku);

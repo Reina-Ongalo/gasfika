@@ -61,8 +61,8 @@ function mdToNodes(md) { const out = [], lines = String(md).replace(/\r/g, '').s
     endList(); para.push(t); }
   endPara(); endList(); return out; }
 (function addNews() { const home = $('home'); if (!home) return; for (const id of ['news', 'post']) { const s = document.createElement('section'); s.id = id; s.className = 'page'; s.dataset.page = ''; s.hidden = true; s.append(el('div', '', 'wrap news-wrap')); home.parentElement.append(s); }
-  TITLES.news = 'Safety tips and news'; const util = document.querySelector('.topbar .util'); if (util) { const a = link('Tips and news', '#news'); a.dataset.sw = 'Habari'; const help = util.querySelector('a[href="#help"]'); help ? help.after(a) : util.prepend(a); }
-  const fl = document.querySelector('footer a[href="#help"]')?.closest('ul'); if (fl) { const li = el('li'); li.append(link('Safety tips and news', '#news')); fl.append(li); } })();
+  TITLES.news = 'Safety tips and news'; const util = document.querySelector('.topbar .util'); if (util) { const a = link('Tips and news', '#news', ''); a.dataset.sw = 'Habari'; const help = util.querySelector('a[href="#help"]'); help ? help.after(a) : util.prepend(a); }
+  const fl = document.querySelector('footer a[href="#help"]')?.closest('ul'); if (fl) { const li = el('li'); li.append(link('Safety tips and news', '#news', '')); fl.append(li); } })();
 RENDER.news = async () => { const w = $('news').firstChild; w.replaceChildren(el('span', 'GasFika', 'eyebrow'), el('h1', 'Safety tips and news')); const g = el('div', '', 'news-grid'); w.append(g);
   for (const p of await postsIndex()) { const a = link('', '#post-' + p.slug, 'card pad news-card'); a.append(el('span', new Date(p.date + 'T12:00').toLocaleDateString('en-KE', { day: 'numeric', month: 'long', year: 'numeric' }), 'small'), el('h3', p.title), el('p', p.summary, 'muted'), el('span', 'Read →', 'news-more')); g.append(a); }
   if (!g.children.length) g.append(el('p', 'No posts yet.', 'muted')); };

@@ -664,3 +664,15 @@ body.is-admin .sync-pill,body.is-acc .sync-pill,body.is-rider .sync-pill{display
 .acx:has(> .mustchange){display:flex;align-items:center;justify-content:center;min-height:100svh;padding:24px 16px}
 .acx > .mustchange{margin:0 auto}
 @media(max-width:600px){.mustchange{margin:24px auto}}
+
+/* top band on phones: status and offer on one line, links in a scrollable row */
+@media(max-width:760px){
+ .topbar-in{flex-wrap:wrap;gap:0;padding:6px 0 4px;min-height:0;justify-content:flex-start}
+ .open-pill{margin-right:8px;font-size:11px;padding:3px 8px}
+ .topbar .promo-bar{display:block;flex:1 1 0;min-width:0;font-size:12.5px;padding:3px 0}
+ .topbar .promo-bar a{margin-left:4px}
+ .util{width:100%;overflow-x:auto;scrollbar-width:none;gap:2px;margin-top:4px;padding-bottom:2px;-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent);mask-image:linear-gradient(90deg,#000 85%,transparent)}
+ .util::-webkit-scrollbar{display:none}
+ .util a{flex:none;white-space:nowrap;font-size:12.5px;padding:5px 9px}
+ .util a:last-child{margin-right:24px}
+}
