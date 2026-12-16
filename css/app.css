@@ -676,3 +676,13 @@ body.is-admin .sync-pill,body.is-acc .sync-pill,body.is-rider .sync-pill{display
  .util a{flex:none;white-space:nowrap;font-size:12.5px;padding:5px 9px}
  .util a:last-child{margin-right:24px}
 }
+/* order relay */
+.relay-status{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border-radius:10px;font-weight:600;font-size:.92rem;margin:6px 0 14px}
+.relay-status.ok{background:#e7f6ec;color:#1d6b3a}.relay-status.wait{background:#fff4e0;color:#8a5a00}.relay-status.off{background:#f3f3f3;color:#555}
+.relay-help{margin-top:12px}.relay-help .acts{margin-top:8px;flex-wrap:wrap}
+.order-alerts{position:fixed;right:16px;bottom:16px;z-index:9999;display:flex;flex-direction:column;gap:10px;max-width:340px}
+.order-alert{background:#fff;border:2px solid #f26b1d;border-radius:14px;padding:14px 16px;box-shadow:0 10px 30px rgba(0,0,0,.18);display:flex;flex-direction:column;gap:4px;animation:oaIn .3s ease}
+.order-alert .acts{margin-top:8px}
+@keyframes oaIn{from{transform:translateY(20px);opacity:0}to{transform:none;opacity:1}}
+.relay-topic{display:flex;gap:8px;align-items:center;margin:8px 0;flex-wrap:wrap}.relay-topic code{background:#f4f4f4;padding:6px 10px;border-radius:8px;font-size:.9rem;word-break:break-all}
+@media(max-width:760px){.order-alerts{left:12px;right:12px;bottom:12px;max-width:none}}

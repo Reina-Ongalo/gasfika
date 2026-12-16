@@ -209,17 +209,16 @@ function placeOrder(e) {
 function orderText(o) {
   return ['Hello GasFika, I would like to order.', 'Order: ' + o.id, ...o.lines.map(([a, v]) => `• ${a}: ${money(v)}`), ...o.discounts.map(([a, v]) => `• ${a}: −${money(v)}`), o.gift ? '• Free gift: ' + o.gift : '',
     o.swapFrom ? 'My empty cylinder: ' + o.swapFrom : (o.sku && P(o.sku)?.kind === 'refill' ? 'My empty cylinder: ' + o.brand + ' ' + o.size : ''), 'TOTAL: ' + money(o.total),
-    'Area: ' + o.zone, 'Address: ' + [o.estate, o.house, o.landmark].filter(Boolean).join(', '), 'When: ' + o.slot, 'Name: ' + o.name, 'Phone: ' + showPhone(o.phone), 'Payment: ' + o.pay + (o.pamoja ? ` (split ${o.pamoja.length} ways)` : ''), o.giftTo ? `GIFT for ${o.giftTo.name}, ${showPhone(o.giftTo.phone)}${o.giftTo.msg ? ' · message: ' + o.giftTo.msg : ''}` : '', o.pointsUsed ? 'Moto points used: ' + o.pointsUsed : '', o.wantPoints ? 'Please use my Moto points on this order.' : '', o.group ? 'Neighbour group: ' + o.group : '', o.note ? 'Note: ' + o.note : ''].filter(Boolean).join('\n') + (typeof orderCode === 'function' ? '\n\nShop code (please keep): ' + orderCode(o) : '');
+    'Area: ' + o.zone, 'Address: ' + [o.estate, o.house, o.landmark].filter(Boolean).join(', '), 'When: ' + o.slot, 'Name: ' + o.name, 'Phone: ' + showPhone(o.phone), 'Payment: ' + o.pay + (o.pamoja ? ` (split ${o.pamoja.length} ways)` : ''), o.giftTo ? `GIFT for ${o.giftTo.name}, ${showPhone(o.giftTo.phone)}${o.giftTo.msg ? ' · message: ' + o.giftTo.msg : ''}` : '', o.pointsUsed ? 'Moto points used: ' + o.pointsUsed : '', o.wantPoints ? 'Please use my Moto points on this order.' : '', o.group ? 'Neighbour group: ' + o.group : '', o.note ? 'Note: ' + o.note : ''].filter(Boolean).join('\n');
 }
 function payBox(total, extra) { const b = el('div', '', 'paybox'); b.append(el('strong', 'Paying by M-Pesa'), el('div', S().till, 'till'), el('span', 'Buy Goods Till · GasFika', 'small')); const ol = el('ol');
   for (const s of ['M-Pesa → Lipa na M-Pesa → Buy Goods and Services', 'Till number ' + S().till, 'Amount: ' + money(total), 'Enter your PIN. Check the name shown is GasFika', extra].filter(Boolean)) ol.append(el('li', s)); b.append(ol); return b; }
 function pinBox(pin) { const w = el('div'); w.append(el('strong', T('Your delivery code', 'Nambari yako ya kupokea'))); const pc = el('div', '', 'pcode'); for (const d of pin) pc.append(el('span', d)); w.append(pc, el('p', 'Give this code to the rider only when you have checked the cylinder. It confirms the delivery.', 'small')); return w; }
 function markSent(id) { const l = myOrders(), x = l.find(i => i.id === id); if (x && !x.sent) { x.sent = true; store.set('gf_orders', l); } }
 RENDER.sent = () => { const o = window.LAST_ORDER, box = $('sent-body'); if (!o) return; box.replaceChildren(); const c = el('div', '', 'card pad');
-  const top = el('div', '', 'done-top'), tt = el('div'); top.append(el('div', '✓', 'tick')); tt.append(el('span', 'Order ' + o.id, 'eyebrow'), el('h2', T('Last step: send it on WhatsApp', 'Hatua ya mwisho: tuma kwa WhatsApp'))); tt.lastChild.style.margin = '0'; top.append(tt); c.append(top);
-  c.append(el('p', 'Your order reaches us when you send the WhatsApp message. We reply to confirm stock and your rider\'s name.', 'muted'));
-  const wa = link(T('Send order on WhatsApp →', 'Tuma oda kwa WhatsApp →'), waLink(orderText(o)), 'btn wa wide', true); wa.onclick = () => markSent(o.id); c.append(wa);
-  { const pp = el('p', "Can't open WhatsApp? SMS or call ", 'small'); pp.append(waNum(), document.createTextNode(' with your order number.')); c.append(pp); }
+  const top = el('div', '', 'done-top'), tt = el('div'); top.append(el('div', '✓', 'tick')); tt.append(el('span', 'Order ' + o.id, 'eyebrow'), el('h2', T('Order received', 'Oda imepokelewa'))); tt.lastChild.style.margin = '0'; top.append(tt); c.append(top);
+  c.append(el('p', "We have sent your order to the shop. We will call or WhatsApp you to confirm stock and your rider, usually within 10 minutes.", 'muted'));
+  { const st = el('p', 'Sending to the shop…', 'relay-status wait'); st.id = 'relay-status'; c.append(st); setTimeout(() => typeof relayStatus === 'function' && relayStatus(), 50); }
   for (const [a, v] of o.lines) c.append(line(a, money(v))); for (const [a, v] of o.discounts) c.append(line(a, '−' + money(v), 'disc')); c.append(line('Total', money(o.total), 'total'));
   if (o.gift) c.append(giftTag('Free gift: ' + o.gift, { gift: o.gift }));
   c.append(line('Deliver to', [o.estate, o.house, o.landmark].filter(Boolean).join(', ')), line('When', o.slot));
@@ -227,6 +226,8 @@ RENDER.sent = () => { const o = window.LAST_ORDER, box = $('sent-body'); if (!o)
   if (o.pamoja) c.append(pamojaBox(o)); else if (o.pay.startsWith('M-Pesa')) c.append(payBox(o.total, o.pay === 'M-Pesa now' ? 'Wait for our stock confirmation, then pay and send us the M-Pesa message' : 'Pay when the rider hands over the cylinder'));
   if (o.giftTo) { const gb = el('div', '', 'giftcard'); gb.append(el('span', '🎁 Gift for ' + o.giftTo.name, 'eyebrow'), el('p', 'Let them know their gas is on the way.'), link('Send gift message on WhatsApp', 'https://wa.me/254' + o.giftTo.phone.slice(1) + '?text=' + encodeURIComponent(giftShareText(o)), 'btn light', true)); c.append(gb); }
   if (o.sku) c.append(scratchCard(o));
+  { const h = el('div', '', 'note relay-help'), p2 = el('p', 'Forward your order on WhatsApp or SMS, or call us on ', 'small'); p2.append(waNum()); h.append(el('strong', 'No reply after 10 minutes?'), p2);
+    const ha = el('div', '', 'acts'); ha.append(link('Forward on WhatsApp', waLink(orderText(o)), 'btn wa sm', true), link('Send by SMS', 'sms:+' + S().wa + '?body=' + encodeURIComponent(orderText(o)), 'btn ghost sm'), link('Call us', 'tel:+' + S().wa, 'btn ghost sm')); h.append(ha); c.append(h); }
   const acts = el('div', '', 'acts'); acts.style.marginTop = '20px'; acts.append(btn('Download order PDF', 'btn dark', () => receiptPDF(o)), link('View my orders', '#track', 'btn ghost'), link('Order something else', '#order', 'btn ghost')); c.append(acts); box.append(c); };
 
 /* ================= Lipa Pamoja ================= */
@@ -252,16 +253,16 @@ function prompt0(row, orderId, idx) { /* inline M-Pesa code entry, no browser di
 
 /* ================= my orders / track ================= */
 const STAGES = [['Sent', 'Imetumwa'], ['Confirmed', 'Imethibitishwa'], ['On the way', 'Njiani'], ['Delivered', 'Imefika']];
-function stageOf(o) { const s = opsStatus(o.id) || o.status; return { pending: o.sent ? 1 : 0, confirmed: 2, out_for_delivery: 3, delivered: 4, cancelled: -1 }[s] ?? (o.sent ? 1 : 0); }
+function stageOf(o) { const s = (o.status === 'delivered' || opsFind(o.id)?.customerConfirmed) && opsStatus(o.id) !== 'cancelled' ? 'delivered' : opsStatus(o.id) || o.status; return { pending: o.sent ? 1 : 0, confirmed: 2, out_for_delivery: 3, delivered: 4, cancelled: -1 }[s] ?? (o.sent ? 1 : 0); }
 function trackCard(o) {
   const c = el('div', '', 'card pad'); const h = el('div', '', 'line'); h.style.margin = '0'; const t = el('div'); t.append(el('span', o.id + ' · ' + fmtDate(o.created), 'eyebrow'), el('h3', o.item + (o.qty ? ' × ' + o.qty : '')));
-  const st = stageOf(o); h.append(t, el('span', st === -1 ? 'Cancelled' : st === 0 ? 'Not sent yet' : T(STAGES[st - 1][0], STAGES[st - 1][1]), 'pill' + (st === 0 ? ' warn' : st === -1 ? ' grey' : st === 4 ? '' : ' dark'))); c.append(h);
+  const st = stageOf(o); h.append(t, el('span', st === -1 ? 'Cancelled' : st === 0 ? 'Sending to the shop' : T(STAGES[st - 1][0], STAGES[st - 1][1]), 'pill' + (st === 0 ? ' warn' : st === -1 ? ' grey' : st === 4 ? '' : ' dark'))); c.append(h);
   c.append(line('Total', money(o.total)), line('Deliver to', o.zone + ' · ' + o.estate), line('When', o.slot));
   if (st >= 0) { const tl = el('ol', '', 'tl'); STAGES.forEach((s, i) => tl.append(el('li', T(s[0], s[1]), i < st ? 'on' : ''))); c.append(tl); }
   if (st > 0 && st < 4) c.append(pinBox(o.pin));
   if (o.pamoja) c.append(pamojaBox(o));
-  if (st === 0) { const a = link('Send order on WhatsApp', waLink(orderText(o)), 'btn wa', true); a.onclick = () => { markSent(o.id); setTimeout(RENDER.track, 300); }; c.append(a); }
-  else if (st > 0 && st < 4) { const acts = el('div', '', 'acts'); acts.style.marginTop = '12px'; acts.append(link('Ask about this order', waLink('Hello GasFika, checking on order ' + o.id), 'btn ghost sm', true), btn("I've received it", 'btn dark sm', () => { setLocal(o.id, { status: 'delivered' }); opsMarkDelivered(o.id); RENDER.track(); })); c.append(acts); }
+  if (st === 0) { c.append(el('p', navigator.onLine ? 'Your order is on its way to the shop.' : 'No internet. Your order sends by itself when you are back online.', 'small')); const a = link('No reply? Forward on WhatsApp', waLink(orderText(o)), 'btn ghost sm', true); c.append(a); }
+  else if (st > 0 && st < 4) { const acts = el('div', '', 'acts'); acts.style.marginTop = '12px'; acts.append(link('Ask about this order', waLink('Hello GasFika, checking on order ' + o.id), 'btn ghost sm', true), btn("I've received it", 'btn dark sm', () => { setLocal(o.id, { status: 'delivered', gotAt: new Date().toISOString() }); opsMarkDelivered(o.id); if (typeof relaySend === 'function') relaySend('got', { id: o.id, _t: Date.now() }, `Received ${o.id}`, `${o.name} says the order has arrived`, { tags: 'white_check_mark', prio: '2' }); toast('Thank you. We have told the shop you received it.'); RENDER.track(); })); c.append(acts); }
   if (st === 4) c.append(rateBox(o));
   const pd = btn(st === 4 ? 'Download receipt (PDF)' : 'Download order (PDF)', 'btn ghost sm', () => receiptPDF(o)); pd.style.marginTop = '12px'; c.append(pd);
   return c;
