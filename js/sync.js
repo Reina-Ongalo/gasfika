@@ -110,7 +110,7 @@ function importCard() { const d = el('details', '', 'card pad import-card'); d.a
     box.append(btn('Add to orders', 'btn', () => { const o = { ...r, phone: ph, name: String(r.name || 'Customer').slice(0, 60), total: Number(r.total) || 0, fee: Number(r.fee) || 0, qty: Number(r.qty) || 0, unit: p ? p.price : 0, cost: p ? p.cost : 0, status: 'pending', rider: '', payment_state: 'unpaid', paid_at: null, ref: '', source: 'WhatsApp' };
       OPS.orders.unshift(o); if (!OPS.customers.some(c => c.phone === ph)) OPS.customers.unshift({ name: o.name, phone: ph, zone: o.zone, joined: today() }); audit(`Added WhatsApp order ${o.id}`); saveOps(); toast(`${o.id} added`); drawTab(); })); out.append(box); };
   ta.addEventListener('input', read); d.append(el('p', 'Customers send their order on WhatsApp. Paste the message to add it here, so riders and accounts see it too.', 'small'), ta, m, out); return d; }
-const _admOrders = ADM.orders; ADM.orders = (b, a) => { _admOrders(b, a); b.prepend(importCard()); };
+/* website orders now arrive through the order relay (relay.js); the paste-in card is no longer shown */
 
 /* ================= Moto Rewards counted on the phone number (staff side) ================= */
 OPS.redeems = OPS.redeems || [];

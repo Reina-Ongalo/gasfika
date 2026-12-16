@@ -169,7 +169,7 @@ ADM.orders = b => { const f = el('div', '', 'card filters'), q = inp('search', {
   st.append(opt('', 'All statuses'), ...Object.entries(STN).map(([k, v]) => opt(k, v))); py.append(opt('', 'All payments'), opt('unpaid', 'Unpaid'), opt('paid', 'Paid'), opt('refunded', 'Refunded'));
   const csv = btn('Copy as CSV', 'btn ghost', async () => { const keys = ['id', 'created', 'source', 'name', 'phone', 'zone', 'item', 'qty', 'fee', 'total', 'status', 'pay', 'payment_state', 'ref', 'rider', 'gift', 'code', 'rating']; const qq = v => '"' + String(v ?? '').replace(/^[=+@-]/, "'$&").replaceAll('"', '""') + '"';
     try { await navigator.clipboard.writeText([keys.join(','), ...OPS.orders.map(o => keys.map(k => qq(k === 'rider' ? riderName(o.rider) : o[k])).join(','))].join('\n')); toast('Orders copied. Paste into a sheet.'); } catch { toast('Copy was blocked'); } });
-  f.append(lab('Search', q), lab('Status', st), lab('Payment', py), csv); b.append(f, el('p', `Customer orders arrive on WhatsApp: paste the message above to add it. For phone-call orders, use "Log order".`, 'adm-note'));
+  f.append(lab('Search', q), lab('Status', st), lab('Payment', py), csv); b.append(f, el('p', `Website orders arrive here by themselves, with an alert. For phone-call or WhatsApp orders, use "Log order".`, 'adm-note'));
   $('adm-acts').append(btn('Log order', 'btn', () => logOrderForm(b)));
   const list = el('div'); b.append(list);
   const draw = () => { list.replaceChildren(); const qs = q.value.toLowerCase(); const rows = OPS.orders.filter(o => (!st.value || o.status === st.value) && (!py.value || o.payment_state === py.value) && [o.id, o.name, o.phone, o.zone].some(v => String(v).toLowerCase().includes(qs))).slice(0, 40);
