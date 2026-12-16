@@ -1,0 +1,90 @@
+'use strict';
+/* ================= security: hashing, staff accounts, audit chain, approvals, backups ================= */
+/* synchronous SHA-256 (for the audit chain) */
+function sha256s(ascii) { const r = (v, n) => (v >>> n) | (v << (32 - n)); const K = [], H = []; let p = 2; for (let c = 0; c < 64; p++) { let pr = true; for (let d = 2; d * d <= p; d++) if (p % d === 0) { pr = false; break; } if (pr) { if (c < 8) H[c] = (Math.pow(p, 1 / 2) * 2 ** 32) | 0; K[c++] = (Math.pow(p, 1 / 3) * 2 ** 32) | 0; } }
+  const b = new TextEncoder().encode(ascii), l = b.length, w = new Array(((l + 9 + 63) >> 6) << 4).fill(0); for (let i = 0; i < l; i++) w[i >> 2] |= b[i] << ((3 - i % 4) * 8); w[l >> 2] |= 0x80 << ((3 - l % 4) * 8); w[w.length - 1] = l * 8;
+  for (let j = 0; j < w.length; j += 16) { const W = w.slice(j, j + 16), a = H.slice(); for (let i = 0; i < 64; i++) { if (i >= 16) { const x = W[i - 15], y = W[i - 2]; W[i] = (W[i - 16] + (r(x, 7) ^ r(x, 18) ^ (x >>> 3)) + W[i - 7] + (r(y, 17) ^ r(y, 19) ^ (y >>> 10))) | 0; }
+      const t1 = (a[7] + (r(a[4], 6) ^ r(a[4], 11) ^ r(a[4], 25)) + ((a[4] & a[5]) ^ (~a[4] & a[6])) + K[i] + W[i]) | 0, t2 = ((r(a[0], 2) ^ r(a[0], 13) ^ r(a[0], 22)) + ((a[0] & a[1]) ^ (a[0] & a[2]) ^ (a[1] & a[2]))) | 0; a.unshift((t1 + t2) | 0); a[4] = (a[4] + t1) | 0; a.pop(); }
+    for (let i = 0; i < 8; i++) H[i] = (H[i] + a[i]) | 0; }
+  return H.map(v => (v >>> 0).toString(16).padStart(8, '0')).join(''); }
+const hexOf = b => [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join('');
+const hexTo = h => new Uint8Array(h.match(/../g).map(x => parseInt(x, 16)));
+async function pbk(pw, salt, it = 150000) { const k = await crypto.subtle.importKey('raw', new TextEncoder().encode(pw), 'PBKDF2', false, ['deriveBits']); return hexOf(await crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt: hexTo(salt), iterations: it }, k, 256)); }
+async function makeSecret(pw) { const salt = hexOf(crypto.getRandomValues(new Uint8Array(16))); return { salt, it: 150000, hash: await pbk(pw, salt) }; }
+async function checkSecret(rec, pw) { if (!rec) return false; if (rec.sha) return (await sha(pw)) === rec.sha; return (await pbk(pw, rec.salt, rec.it)) === rec.hash; }
+const setSecret = (obj, rec) => { delete obj.sha; delete obj.pin; Object.assign(obj, rec); };
+const WEAK = ['password', 'gasfika', '12345678', 'qwerty', 'exams', 'ledger', 'admin', 'accounts', 'juja'];
+function passwordProblem(pw, user = '') { if (pw.length < 10) return 'Use at least 10 characters.'; if (!/[A-Za-z]/.test(pw) || !/\d/.test(pw)) return 'Use both letters and numbers.'; const l = pw.toLowerCase(); if (user && l.includes(user.toLowerCase())) return 'Do not include your username.'; if (WEAK.some(w => l.includes(w))) return 'That password is too easy to guess.'; return ''; }
+function pinProblem(pin, phone = '') { if (!/^\d{4}$/.test(pin)) return 'PIN must be 4 digits.'; if (/^(\d)\1{3}$/.test(pin) || ['1234', '4321', '0123', '9876', '2580', '1212', '2026', '2027'].includes(pin)) return 'That PIN is too easy to guess.'; if (phone && phone.endsWith(pin)) return 'Do not use the end of your phone number.'; return ''; }
+const tempPassword = () => 'Gf' + rid(4) + '-' + rid(4) + pin4().slice(0, 2);
+const tempPin = () => { let p; do p = pin4(); while (pinProblem(p)); return p; };
+
+/* staff accounts (migrated from the earlier single passwords) */
+if (!SHOP.staff) { SHOP.staff = [{ id: 's1', user: 'admin', name: 'Owner', role: 'admin', sha: S().passHash, active: true, mustChange: true, phone: '' }, { id: 's2', user: 'accounts', name: 'Accounts', role: 'accounts', sha: S().accHash, active: true, mustChange: true, phone: '' }]; saveShop(); }
+for (const r of SHOP.riders) if (r.pin && !r.salt && !r.sha) { r.sha = sha256s(r.pin); delete r.pin; r.mustChange = true; }
+S().idleMins = S().idleMins || 15; S().sessVer = S().sessVer || 1; if (S().showStaffLink == null) S().showStaffLink = true; S().staffRoute = S().staffRoute || 'admin'; S().twoPerson = S().twoPerson ?? 5000; saveShop();
+OPS.security = OPS.security || { fails: [], approvals: [], lastBackup: null }; OPS.security.approvals = OPS.security.approvals || []; OPS.security.fails = OPS.security.fails || [];
+const staffRoute = () => S().staffRoute || 'admin';
+const meStaff = () => { try { const v = JSON.parse(sessionStorage.getItem('gf_who') || 'null'); return v && SHOP.staff.find(s => s.id === v.id) || null; } catch { return window._who ? SHOP.staff.find(s => s.id === window._who) : null; } };
+const setWho = st => { try { sessionStorage.setItem('gf_who', JSON.stringify({ id: st.id })); sessionStorage.setItem('gf_sv', String(S().sessVer)); } catch { window._who = st.id; window._sv = S().sessVer; } };
+const sessFresh = () => { try { return sessionStorage.getItem('gf_sv') === String(S().sessVer); } catch { return window._sv === S().sessVer; } };
+const whoName = (fallback = 'Admin') => meStaff()?.user || fallback;
+
+/* tamper-evident audit log: every entry carries a hash of itself and the entry before it */
+const chainOf = (prevH, e) => sha256s((prevH || 'GENESIS') + '|' + e.at + '|' + e.who + '|' + e.what);
+function logAudit(e) { e.at = e.at || new Date().toISOString(); e.who = e.who && !['Admin', 'Accounts'].includes(e.who) ? e.who : whoName(e.who || 'Admin'); const prev = OPS.audit.find(x => x.h); e.p = prev?.h || ''; e.h = chainOf(e.p, e); OPS.audit.unshift(e); OPS.audit = OPS.audit.slice(0, 600); }
+function verifyAudit() { const hs = OPS.audit.filter(x => x.h), all = new Set(hs.map(x => x.h)); for (let i = 0; i < hs.length; i++) { const x = hs[i]; if ('p' in x) { if (x.h !== chainOf(x.p, x)) return { ok: false, at: x }; if (x.p && !all.has(x.p) && i < hs.length - 25) return { ok: false, at: x }; } else if (i < hs.length - 1 && !('p' in hs[i + 1]) && x.h !== chainOf(hs[i + 1].h, x)) return { ok: false, at: x }; } return { ok: true, n: hs.length }; }
+
+/* two-person approval for large money changes */
+function needsSecond(amount) { return S().twoPerson > 0 && amount >= S().twoPerson; }
+function requestApproval(kind, ref, amount, note) { OPS.security.approvals.unshift({ id: 'AP-' + rid(4), kind, ref, amount, note, by: whoName(), at: new Date().toISOString(), status: 'pending' }); logAudit({ what: `Asked for second approval: ${note}` }); saveOps(); toast(`Over ${money(S().twoPerson)}: a second staff member must approve this`); }
+function runApproval(a) { if (a.kind === 'refund') { const o = OPS.orders.find(x => x.id === a.ref); if (o) { o.payment_state = 'refunded'; o.refund_at = new Date().toISOString(); } }
+  if (a.kind === 'mpesa-override') { const c = claims().find(x => x.code === a.ref); if (c) approveClaim(c, whoName()); }
+  if (a.kind === 'mpesa-reject') { const c = claims().find(x => x.code === a.ref); if (c) rejectClaim(c); } }
+function approvalsBox(refresh) { const pend = OPS.security.approvals.filter(a => a.status === 'pending'), w = el('div', '', 'card chart'); w.append(el('h3', `Waiting for a second approval (${pend.length})`)); const me = whoName('');
+  for (const a of pend) { const r = el('div', '', 'att warn'); r.append(el('i'), el('div')); r.lastChild.append(el('b', a.note), el('span', `${money(a.amount)} · asked by ${a.by} · ${fmtDate(a.at)}`, 'small'));
+    const acts = el('div', '', 'acts'); acts.style.marginTop = '6px'; if (a.by === me) acts.append(el('span', 'Another staff member must approve', 'small')); else acts.append(btn('Approve', 'btn sm', () => { runApproval(a); a.status = 'approved'; a.doneBy = me; a.doneAt = new Date().toISOString(); logAudit({ what: `Second approval given: ${a.note}` }); saveOps(); refresh(); }));
+    acts.append(btn('Decline', 'btn ghost sm', () => { a.status = 'declined'; a.doneBy = me; logAudit({ what: `Second approval declined: ${a.note}` }); saveOps(); refresh(); })); r.lastChild.append(acts); w.append(r); }
+  if (!pend.length) w.append(el('p', 'Nothing waiting.', 'small')); return w; }
+
+/* encrypted backup */
+const b64 = u8 => { let s = ''; for (let i = 0; i < u8.length; i += 32768) s += String.fromCharCode(...u8.subarray(i, i + 32768)); return btoa(s); };
+const unb64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+async function aesKey(pass, salt) { const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(pass), 'PBKDF2', false, ['deriveKey']); return crypto.subtle.deriveKey({ name: 'PBKDF2', salt, iterations: 150000, hash: 'SHA-256' }, base, { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']); }
+async function makeBackup(pass) { const salt = crypto.getRandomValues(new Uint8Array(16)), iv = crypto.getRandomValues(new Uint8Array(12)), key = await aesKey(pass, salt), data = new TextEncoder().encode(JSON.stringify({ v: 1, at: new Date().toISOString(), shop: SHOP, ops: OPS })); return 'GASFIKA-BACKUP-1.' + b64(salt) + '.' + b64(iv) + '.' + b64(new Uint8Array(await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, key, data))); }
+async function readBackup(text, pass) { const [tag, s, i, c] = text.trim().split('.'); if (tag !== 'GASFIKA-BACKUP-1') throw new Error('Not a GasFika backup'); const key = await aesKey(pass, unb64(s)); return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: unb64(i) }, key, unb64(c)))); }
+
+/* ================= admin: Security tab ================= */
+ADM.security = b => { const v = verifyAudit(), day = Date.now() - 864e5, fails = OPS.security.fails.filter(f => new Date(f.at) > day);
+  const g = el('div', '', 'grid-k'); g.append(statCard('Staff accounts', SHOP.staff.filter(s => s.active).length, null, null, TABS.find(t => t[0] === 'customers')[2]), statCard('Failed sign-ins, 24 h', fails.length, null, null, TABS.find(t => t[0] === 'resets')[2]), statCard('Activity log', v.ok ? 'Intact' : 'Altered', null, null, TABS.find(t => t[0] === 'exp')[2]), statCard('Last backup', OPS.security.lastBackup ? fmtDay(OPS.security.lastBackup) : 'Never', null, null, TABS.find(t => t[0] === 'settings')[2])); b.append(g);
+  if (!v.ok) b.append(el('div', `Warning: the activity log was changed outside GasFika near the entry “${v.at.what}” (${fmtDate(v.at.at)}). Check who has access to this device.`, 'note'));
+  if (SHOP.staff.some(s => s.sha) || SHOP.riders.some(r => r.sha)) b.append(el('div', 'Some staff or riders still use old passwords or PINs. They will be asked to set new ones the next time they sign in.', 'note'));
+  /* staff */
+  b.append(el('h2', 'Staff accounts')); const rows = SHOP.staff.map(s => { const a = el('div', '', 'acts'), me = meStaff();
+    a.append(btn('Reset password', 'btn ghost sm', async () => { const t = tempPassword(); setSecret(s, await makeSecret(t)); s.mustChange = true; saveShop(); logAudit({ what: 'Reset password for ' + s.user }); saveOps(); showTemp(b, s.user, t, s.phone); }));
+    if (s.id !== me?.id) a.append(btn(s.active ? 'Disable' : 'Enable', 'btn ghost sm', () => { if (s.active && s.role === 'admin' && SHOP.staff.filter(x => x.active && x.role === 'admin').length < 2) { toast('Keep at least one active admin'); return; } s.active = !s.active; saveShop(); logAudit({ what: (s.active ? 'Enabled ' : 'Disabled ') + s.user }); saveOps(); drawTab(); }));
+    return [s.user, s.name, s.role === 'admin' ? 'Admin' : 'Accounts', s.phone ? showPhone(s.phone) : '—', s.lastLogin ? fmtDate(s.lastLogin) : 'Never', el('span', !s.active ? 'Disabled' : s.mustChange ? 'Must set password' : 'Active', 'chip ' + (!s.active ? 'cancelled' : s.mustChange ? 'pending' : 'delivered')), a]; });
+  b.append(table(['Username', 'Name', 'Area', 'Phone', 'Last sign-in', 'Status', ''], rows));
+  const af = el('form', '', 'card filters'); af.style.marginTop = '12px'; af.style.gridTemplateColumns = 'repeat(4,minmax(0,1fr)) auto'; const nu = inp('text', { required: true, maxLength: 20, pattern: '[a-z0-9._-]{3,20}', placeholder: 'e.g. jwambui' }), nn = inp('text', { required: true, maxLength: 40 }), nr = el('select'), np = inp('tel', { maxLength: 16 }); nr.append(opt('accounts', 'Accounts'), opt('admin', 'Admin'));
+  af.append(lab('Username', nu), lab('Full name', nn), lab('Area', nr), lab('Phone', np), el('button', 'Add staff', 'btn')); af.onsubmit = async e => { e.preventDefault(); const u = nu.value.trim().toLowerCase(); if (SHOP.staff.some(s => s.user === u)) { toast('That username is taken'); return; } const t = tempPassword(), s = { id: 's' + rid(4), user: u, name: nn.value.trim(), role: nr.value, phone: normPhone(np.value) || '', active: true, mustChange: true }; setSecret(s, await makeSecret(t)); SHOP.staff.push(s); saveShop(); logAudit({ what: `Added staff ${u} (${s.role})` }); saveOps(); drawTab(); showTemp($('adm-body'), u, t, s.phone); }; b.append(af);
+  /* settings */
+  const sf = el('form', '', 'card stepbox'), idle = el('select'), link2 = inp('checkbox'), route2 = inp('text', { value: staffRoute(), pattern: '[a-z0-9-]{5,30}', required: true }), tp = numIn(S().twoPerson), m = el('p', '', 'msg');
+  [5, 10, 15, 30].forEach(n => idle.append(opt(n, n + ' minutes'))); idle.value = String(S().idleMins); link2.checked = S().showStaffLink; const ll = el('label', '', 'check'); ll.append(link2, el('span', 'Show “Staff sign in” on the public shop'));
+  const sg = el('div', '', 'fields'); sg.append(lab('Sign staff out after no activity for', idle), lab('Two-person approval for refunds and overrides from (KSh, 0 = off)', tp), lab('Staff page address (letters, numbers and hyphens)', route2), ll);
+  sf.append(el('h2', 'Sign-in protection'), el('p', 'A private staff address means people who find the shop never see the sign-in page. Share it only with staff.', 'small'), sg, el('div', '', 'acts')); sf.lastChild.append(el('button', 'Save', 'btn'), btn('Sign out all staff sessions', 'btn ghost', () => { S().sessVer++; saveShop(); logAudit({ what: 'Signed out all staff sessions' }); saveOps(); location.hash = staffRoute(); RENDER.admin(); })); sf.append(m);
+  sf.onsubmit = e => { e.preventDefault(); const r = route2.value.trim().toLowerCase(); if (!/^[a-z0-9-]{5,30}$/.test(r) || ['home', 'order', 'offers', 'help', 'track', 'rider', 'accounts', 'settings', 'sidebar', 'customize', 'upgrade', 'downloads'].includes(r)) { m.className = 'msg'; m.textContent = 'Choose a different staff address (5–30 letters, numbers or hyphens).'; return; }
+    const moved = r !== staffRoute(); Object.assign(S(), { idleMins: Number(idle.value), showStaffLink: link2.checked, staffRoute: r, twoPerson: Number(tp.value) }); saveShop(); logAudit({ what: 'Security settings changed' }); saveOps(); applyStaffLink(); saved(m); if (moved) { m.textContent = `Saved. The staff page is now at #${r}. Bookmark it.`; history.replaceState(null, '', '#' + r); } };
+  b.append(sf);
+  b.append(approvalsBox(() => drawTab()));
+  /* failed sign-ins */
+  const fl = OPS.security.fails.slice(0, 20); b.append(el('h2', 'Failed sign-ins')); b.lastChild.style.marginTop = '24px'; b.append(table(['When', 'Username tried', 'Where'], fl.map(f => [fmtDate(f.at), f.user || '—', f.area])));
+  /* backup */
+  const bk = el('div', '', 'card stepbox'), pass = inp('password', { minLength: 10, placeholder: 'Backup passphrase (10+ characters)' }), out = el('p', '', 'msg'), ta = el('textarea'); ta.placeholder = 'Paste a backup here to restore'; const rp = inp('password', { placeholder: 'Passphrase for this backup' }); bk.style.marginTop = '20px';
+  attachMeter(pass); bk.append(el('h2', 'Encrypted backup'), el('p', 'All shop data lives on this device. Make an encrypted backup regularly and keep it somewhere safe, like your email or a flash disk. Without the passphrase nobody can read it.', 'small'), lab('Passphrase', pass), el('div', '', 'acts'));
+  const mk = async () => { const pr = passwordProblem(pass.value); if (pass.value.length < 10) { out.className = 'msg'; out.textContent = 'Use a passphrase of 10+ characters.'; return null; } const t = await makeBackup(pass.value); OPS.security.lastBackup = new Date().toISOString(); logAudit({ what: 'Encrypted backup made' }); saveOps(); return t; };
+  bk.lastChild.append(btn('Download backup', 'btn', async () => { const t = await mk(); if (t) await saveFile(`GasFika backup ${today()}.txt`, new Blob([t], { type: 'text/plain' })); }), btn('Copy backup text', 'btn ghost', async () => { const t = await mk(); if (!t) return; try { await navigator.clipboard.writeText(t); toast('Encrypted backup copied'); } catch { ta.value = t; toast('Copy blocked: the backup is in the box below'); } }));
+  bk.append(out, el('h3', 'Restore'), ta, lab('Passphrase', rp), btn('Restore from backup', 'btn ghost', async () => { if (bk.dataset.sure !== '1') { bk.dataset.sure = '1'; out.className = 'msg'; out.textContent = 'This replaces all data on this device. Tap Restore again to confirm.'; return; } try { const d = await readBackup(ta.value, rp.value); store.set('gf_shop', d.shop); store.set('gf_ops', d.ops); location.reload(); } catch { out.className = 'msg'; out.textContent = 'Could not open that backup. Check the text and passphrase.'; bk.dataset.sure = ''; } })); b.append(bk);
+  /* activity log */
+  b.append(el('h2', 'Activity log')); b.lastChild.style.marginTop = '24px'; b.append(el('p', v.ok ? `Checked: ${v.n} entries, none changed.` : 'This log has been changed outside GasFika.', 'adm-note'), table(['When', 'Who', 'What'], OPS.audit.slice(0, 40).map(a => [fmtDate(a.at), a.who, a.what]))); };
+function showTemp(container, user, t, phone) { const n = el('div', '', 'note green'); n.append(el('strong', `Temporary password for ${user}: `), el('code', t), el('br'), el('span', 'Shown once. They must set their own password at first sign-in. ', 'small')); if (phone) n.append(link('Send on WhatsApp', 'https://wa.me/254' + phone.slice(1) + '?text=' + encodeURIComponent(`GasFika staff: your temporary password is ${t}. Sign in and set your own password straight away.`), 'btn wa sm', true)); container.prepend(n); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+function applyStaffLink() { $$('.util .staff').forEach(a => { a.hidden = !S().showStaffLink; a.href = '#' + staffRoute(); }); }
