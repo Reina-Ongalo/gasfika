@@ -35,21 +35,21 @@ const DEFAULT_SHOP = {
     {id:'p5', type:'code', title:'5% off a new cylinder with code NEWHOME', code:'NEWHOME', percent:5, kind:'new', limit:100, active:true, start:'2026-12-01', end:'2027-02-28', used:6}
   ],
   riders: [
-    {id:'r1', name:'Peter Mwangi', phone:'0721 418 552', plate:'KMFT 482K', active:true, pin:''},
-    {id:'r2', name:'Brian Otieno', phone:'0798 203 117', plate:'KMGA 117C', active:true, pin:''},
-    {id:'r3', name:'Dennis Kiprotich', phone:'0712 660 903', plate:'KMFQ 903L', active:true, pin:''}
+    {id:'r1', name:'Peter Mwangi', phone:'0721 418 552', plate:'KMFT 482K', active:true, pin:'4821'},
+    {id:'r2', name:'Brian Otieno', phone:'0798 203 117', plate:'KMGA 117C', active:true, pin:'1173'},
+    {id:'r3', name:'Dennis Kiprotich', phone:'0712 660 903', plate:'KMFQ 903L', active:true, pin:'9035'}
   ],
   settings: {
     wa:'2541116992961', waShow:'0111 699 2961', till:'842 3971',
     swapFee:300, emergencyFee:150, emergencyMins:20, safetyFee:100,
     groupMin:3, groupDiscount:50, subDiscount:3, bizDiscount:4,
     loyaltyEvery:6, loyaltyReward:200, referral:50,
-    passHash:'',
+    passHash:'ac8329b674dd327977742f05ae1cd7c00961151995aebe3f6e12f34b623e7083',
     priceDate:'15 Dec 2026', tradeIn:150, tips:[0,20,50,100],
     ptsPerKg:1, earlyBonus:5, redeemPts:50, redeemKsh:100, tierMoto:30, tierJiko:100,
     siteUrl:'https://mga-web90.github.io/gasfika/',
     callShow:'0111 699 2961', riderFee:100, openTime:'05:00', closeTime:'22:30',
-    accHash:'', recHash:'', openingCash:50000, growth:8
+    accHash:'a0292de1806bf33e2f46c83a89040962e78ab8011d3bdc8817c158d9ef04c1db', recHash:'3e1263473ee918ca2d3ae978ba1556947402a73ed945370a87c2584f454c2863', openingCash:50000, growth:8
   },
   priceHistory: {
     'kgas-6':[['2026-09-01',1300],['2026-10-01',1350],['2026-11-01',1400],['2026-12-01',1350]],
