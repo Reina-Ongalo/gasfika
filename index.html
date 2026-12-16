@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b0c0b">
+<title>GasFika | Cooking gas delivered in Juja</title>
+<meta name="claude:search" content="GasFika is a premium cooking gas delivery website for Juja, Kiambu. Customers order LPG cylinders and accessories, use offers, loyalty stamps and referral codes, split a bill with Lipa Pamoja, save with Lipa Pole Pole, track how long their gas lasts, and hotels can set up scheduled supply. It includes an admin area for orders, promotions, prices, riders and business clients. It looks like a polished retail brand site with dark photo backgrounds and product cut-outs.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="icon" href="img/logo.png">
+<link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="img/icon-192.png"><meta name="theme-color" content="#121412">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<div class="topbar"><div class="wrap topbar-in"><span class="open-pill" id="open-pill"></span><div class="promo-bar" id="promo-bar"></div><div class="util"><a href="#track" data-sw="Fuatilia oda">Track order</a><a href="#help" data-sw="Msaada">Help</a><a href="#rider" data-sw="Mpanda">Rider sign in</a><a href="#admin" class="staff"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 9V6a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="4" y="9" width="12" height="9" rx="2" fill="currentColor"/></svg><span data-sw="Wafanyakazi">Staff sign in</span></a></div></div></div>
+<header class="nav"><div class="wrap nav-in">
+<a class="logo" href="#home" aria-label="GasFika home"><img class="logo-img" src="img/logo.png" alt="">GasFika</a>
+<button class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="links">Menu</button>
+<nav class="links" id="links">
+<a href="#order" data-nav="order" data-sw="Agiza gesi">Order gas</a>
+<a href="#accessories" data-nav="accessories" data-sw="Vifaa">Accessories</a>
+<a href="#offers" data-nav="offers" data-sw="Ofa">Offers</a>
+<a href="#pole-pole" data-nav="pole-pole" data-sw="Weka akiba">Save</a><a href="#chama" data-nav="chama">Gas Chama</a>
+<a href="#business" data-nav="business" data-sw="Biashara">Business</a>
+<a href="#my-gas" data-nav="my-gas" data-sw="Gesi yangu">My gas</a>
+<a href="#help" data-nav="help" data-sw="Msaada">Help</a>
+<a href="#signup" data-nav="signup" id="nav-acct" data-sw="Jisajili">Sign up</a>
+<div class="lang" role="group" aria-label="Language"><button data-lang="en" aria-pressed="true">EN</button><button data-lang="sw" aria-pressed="false">SW</button></div>
+<a class="btn" href="#order" data-sw="Agiza sasa">Order now</a>
+</nav></div></header>
+
+<main>
+<!-- ================= HOME ================= -->
+<section id="home" class="page" data-page>
+<div class="hero bleed on-dark"><img class="bg" src="img/stack.jpg" alt=""><div class="shade"></div>
+<div class="hero-in">
+<div class="hero-copy">
+<span class="eyebrow" data-sw="Juja · Kaunti ya Kiambu">Juja · Kiambu County</span>
+<h1><span data-sw="Gesi imeisha?">Gas imeisha?</span><br><em data-sw="Tuko njiani.">Tuko njiani.</em></h1>
+<p data-sw="Mitungi iliyofungwa ya K-Gas, ProGas, TotalEnergies na Afrigas, inaletwa mlangoni. Lipa kwa M-Pesa ikifika.">Sealed cylinders from K-Gas, ProGas, TotalEnergies and Afrigas, delivered to your door. Pay with M-Pesa when it arrives.</p>
+<div class="acts"><a class="btn" href="#order" data-sw="Agiza gesi">Order gas</a><a class="btn ghost" href="#offers" data-sw="Ona ofa">See today's offers</a></div>
+<div class="trust"><div><b id="h-brands">4</b><span data-sw="chapa za gesi">gas brands</span></div><div><b id="h-zones">7</b><span data-sw="maeneo ya Juja">Juja areas</span></div><div><b id="h-fast">20 min</b><span data-sw="huduma ya dharura">emergency delivery</span></div><div><b>5am–10:30pm</b><span data-sw="kila siku">open every day</span></div><div><b>842 3971</b><span>Lipa na M-Pesa till</span></div></div>
+</div>
+<div class="hero-cut"><img src="img/cut-kitchen.webp" alt="A 6 kg gas cylinder with a burner and a cooking pot"><div class="seal"><small data-sw="Kujaza 6 kg">6 kg refill</small><strong id="h-price">KSh 1,350</strong><small id="h-fee">+ delivery from KSh 80</small></div></div>
+</div></div>
+
+<div class="wrap">
+<div class="section"><div class="sec-head rv"><h2 data-sw="Ofa za wiki hii">This week's offers</h2><p data-sw="Ofa zinaongezwa kiotomatiki kwenye oda yako.">Offers apply automatically at checkout. Codes go in the order summary.</p></div>
+<div class="offers-row rv" id="home-offers"></div>
+<div class="quick-row rv" id="quick-row"></div></div>
+
+<div class="section"><div class="sec-head rv"><h2 data-sw="Jinsi inavyofanya kazi">How GasFika works</h2><p data-sw="Kutoka mtungi mtupu hadi jiko moto kwa hatua tatu.">From an empty cylinder to a hot jiko in three steps.</p></div>
+<div class="steps rv">
+<div class="step"><img src="img/rack.jpg" alt="Racks of coloured gas cylinders" loading="lazy"><span class="no">01</span><h3 data-sw="Chagua gesi yako">Pick your gas</h3><p data-sw="Chapa na saizi ya mtungi wako mtupu, au nunua mpya.">Choose the brand and size of your empty cylinder, or buy a new one with gas.</p></div>
+<div class="step"><img src="img/stack.jpg" alt="Stacks of gas cylinders" loading="lazy" style="object-position:center 30%"><span class="no">02</span><h3 data-sw="Tuma kwa WhatsApp">Send it on WhatsApp</h3><p data-sw="Tunathibitisha na kukutumia jina la mpanda pikipiki.">We confirm stock and send your rider's name. You get a 4-digit delivery code.</p></div>
+<div class="step"><img src="img/flame.jpg" alt="Blue gas flame on a burner" loading="lazy"><span class="no">03</span><h3 data-sw="Badilisha mlangoni">Swap at your door</h3><p data-sw="Mpe mpanda nambari yako, kagua muhuri, lipa na upike.">Give the rider your code, check the seal, pay and cook.</p></div>
+</div></div>
+
+<div class="section"><div class="sec-head rv"><h2 data-sw="Bei za leo">Today's refill prices</h2><p id="price-note">Cylinder exchange prices. Delivery is added by area at checkout.</p></div>
+<div class="prices rv" id="home-prices"></div></div>
+</div>
+
+<div class="band bleed on-dark"><img class="bg" src="img/red.jpg" alt="" style="filter:blur(2px)"><div class="shade"></div>
+<div class="wrap"><div class="copy rv"><span class="eyebrow">Lipa Pole Pole · Lipa Pamoja</span><h2 data-sw="Lipa kwa njia inayokufaa">Pay the way that works for you</h2>
+<ul class="ticks"><li data-sw="Lipa Pole Pole: weka akiba kuanzia KSh 50 kwa siku, tunaleta ikilipwa yote">Lipa Pole Pole: save from KSh 50 a day, we deliver when it's fully paid</li><li data-sw="Lipa Pamoja: gawanya bili na wenzako wa nyumba au majirani">Lipa Pamoja: split one order with housemates, neighbours or family</li><li data-sw="Usajili: gesi kila wiki 4 kiotomatiki kwa punguzo">Subscription: gas every few weeks, automatically, at a discount</li></ul>
+<div class="acts"><a class="btn" href="#pole-pole" data-sw="Anza mpango">Start a savings plan</a><a class="btn ghost" href="#offers" data-sw="Jinsi Lipa Pamoja inavyofanya">How Lipa Pamoja works</a></div></div>
+<img class="cutout" src="img/cut-red.webp" alt="Stack of red 6 kg gas cylinders" loading="lazy"></div></div>
+
+<div class="wrap">
+<div class="section"><div class="split card rv"><img class="cover" src="img/flame.jpg" alt="Blue gas flame" loading="lazy"><div class="bleed-in"><span class="eyebrow" data-sw="Gesi yangu">My gas tracker</span><h2 data-sw="Jua lini gesi itaisha">Know when your gas will run out</h2><p class="muted" data-sw="Rekodi kila mtungi. Tunakadiria siku zilizobaki na kukukumbusha kabla haijaisha.">Log every cylinder. We estimate the days left with normal cooking, learn from your real usage, and remind you three days before it runs out.</p><div class="acts"><a class="btn dark" href="#my-gas" data-sw="Fungua gesi yangu">Open my gas tracker</a></div></div></div></div>
+
+<div class="section"><div class="biz-teaser rv"><img src="img/mall.jpg" alt="Juja City Mall at dusk" loading="lazy"><div class="copy on-dark"><span class="eyebrow" data-sw="Kwa hoteli na biashara">For hotels and businesses</span><h2 data-sw="Gesi isiyokatika kwa jiko lako la biashara">Uninterrupted gas for your commercial kitchen</h2><p data-sw="Ratiba ya kujaza 50 kg, bei ya biashara, ankara za kila mwezi na huduma ya dharura.">Scheduled 50 kg deliveries sized to your kitchen, business pricing, monthly invoices and priority top-ups.</p>
+<div class="stats3"><div><b id="biz-disc">4%</b><span data-sw="punguzo la biashara">business discount</span></div><div><b data-sw="Bure">Free</b><span data-sw="usafiri ulioratibiwa">scheduled delivery</span></div><div><b data-sw="Kipaumbele">Priority</b><span data-sw="dharura">top-ups</span></div></div>
+<a class="btn" href="#business" data-sw="Pata mpango wa usambazaji">Get a supply plan</a></div></div></div>
+</div>
+
+<div class="band bleed on-dark" style="min-height:360px"><img class="bg" src="img/road.jpg" alt=""><div class="shade"></div><div class="wrap" style="grid-template-columns:1fr auto;align-items:center"><div class="copy rv" style="padding:70px 0"><h2 data-sw="Tunafika kote Juja">Across Juja, from JKUAT to Juja Farm</h2><p data-sw="Ada moja ya usafiri kwa kila eneo.">One flat delivery fee per area, whatever you order.</p></div><a class="btn light" href="#areas" data-sw="Maeneo na ada">Areas and fees</a></div></div>
+</section>
+
+<!-- ================= ORDER ================= -->
+<section id="order" class="page" data-page hidden>
+<div class="banner bleed on-dark"><img class="bg" src="img/rack.jpg" alt=""><div class="shade"></div><div class="wrap"><span class="eyebrow" data-sw="Agiza gesi">Order gas</span><h1 data-sw="Agiza mtungi wako">Order your cylinder</h1><p data-sw="Unaona bei kamili kabla ya kutuma oda.">You see the full delivered price, offers included, before you send the order.</p></div></div>
+<div class="wrap"><div class="order-grid"><div>
+<details class="card budget" id="budget"><summary data-sw="Una bajeti? Tafuta chaguo">Have a budget? Find what fits</summary><div class="budget-body">
+<form id="bform" class="bform"><label>Budget (KSh)<input id="b-amount" type="number" min="1" inputmode="numeric" placeholder="e.g. 1,500" required></label><label>Area<select id="b-zone"></select></label><label>I need<select id="b-kind"><option value="refill">A refill</option><option value="new">A new cylinder + gas</option></select></label><button class="btn dark">Show options</button></form><div id="b-out" aria-live="polite"></div></div></details>
+
+<div id="closed-note" class="note" hidden></div>
+<form id="oform" novalidate>
+<div class="card stepbox"><div class="stephead"><span class="stepno">1</span><h2 data-sw="Gesi yako">Your gas</h2></div>
+<div class="q" data-sw="Unahitaji nini?">What do you need?</div>
+<div class="seg" id="seg-kind"><button type="button" data-v="refill" data-sw="Jaza mtungi wangu">Refill my cylinder</button><button type="button" data-v="new" data-sw="Mtungi mpya + gesi">New cylinder + gas</button><button type="button" data-v="none" data-sw="Vifaa pekee">Accessories only</button></div>
+<div id="gas-pick">
+<div class="q" id="brand-q">Which brand do you want?</div><div class="seg" id="seg-brand"></div>
+<div class="q" data-sw="Saizi">Size</div><div class="seg" id="seg-size"></div>
+<div class="products" id="products" aria-live="polite"></div>
+<label class="check" id="swap-wrap"><input type="checkbox" id="swap"> <span><b data-sw="Mtungi wangu mtupu ni chapa nyingine">My empty cylinder is a different brand</b><span class="small" id="swap-note"></span></span></label>
+<div id="swap-from-wrap" hidden><label>My empty cylinder is<select id="swap-from"></select></label></div>
+</div></div>
+
+<div class="card stepbox"><div class="stephead"><span class="stepno">2</span><h2 data-sw="Ongeza vifaa">Add extras</h2></div>
+<p class="small" style="margin-top:-6px">Delivered with your gas for one delivery fee.</p>
+<div class="addons" id="addons"></div>
+<label class="opt" style="margin-top:14px"><input type="checkbox" id="safety"><span><b data-sw="Ukaguzi wa usalama mlangoni">Safety check at the door</b><span class="small">The rider checks your hose, regulator and seal for leaks.</span></span><span class="price" id="safety-fee"></span></label>
+<label class="opt"><input type="checkbox" id="tradein"><span><b data-sw="Badilisha kifaa cha zamani">Trade in an old burner or regulator</b><span class="small">Hand it to the rider for recycling and get money off.</span></span><span class="price" id="trade-fee"></span></label>
+</div>
+
+<div class="card stepbox"><div class="stephead"><span class="stepno">3</span><h2 data-sw="Usafiri">Delivery</h2></div>
+<div class="fields">
+<label>Delivery area<select name="zone" id="zone" required></select></label>
+<label>Quantity<select name="quantity" id="qty"><option>1</option><option>2</option><option>3</option></select></label>
+<div class="full places-row" id="places-row" hidden></div>
+<label class="full">Estate, apartment or building<input name="estate" required maxlength="80" placeholder="e.g. Sunrise Apartments, Block C" autocomplete="address-line1"></label>
+<label>House / gate details<input name="house" maxlength="60" placeholder="e.g. House 14, blue gate"></label>
+<label>Nearest landmark<input name="landmark" maxlength="80" placeholder="e.g. opposite the Shell station"></label>
+<div class="full gate-box"><input type="file" id="gate-file" accept="image/*" hidden><button type="button" class="gate-btn" id="gate-btn"><span class="gate-thumb" id="gate-thumb"></span><span><b>Add a photo of your gate or building</b><span class="small">Optional. Helps a new rider find you first time.</span></span></button></div>
+<label class="check full" style="margin:0"><input type="checkbox" id="save-place"> <span>Save this address as <select id="place-label" style="width:auto;display:inline-block;padding:4px 8px;margin-left:4px"><option>Home</option><option>Hostel</option><option>Work</option><option>Mum's place</option><option>Other</option></select></span></label>
+</div>
+<div class="q" style="margin-top:18px" data-sw="Lini?">When?</div>
+<div class="opts">
+<label class="opt"><input type="radio" name="speed" value="standard" checked><span><b data-sw="Kawaida">Standard</b><span class="small">Choose a time window below</span></span></label>
+<label class="opt"><input type="radio" name="speed" value="emergency"><span><b data-sw="Gesi imeisha sasa!">Gas imeisha now</b><span class="small" id="emg-note">Priority delivery</span></span><span class="price" id="emg-fee"></span></label>
+</div>
+<label id="slot-wrap" style="margin-top:12px">Time window<select name="slot" id="slot"><option>As soon as possible</option><option>Tomorrow, early morning (5–7 am)</option><option>Early morning (5–7 am)</option><option>Morning (7–10 am)</option><option>Midday (10 am–2 pm)</option><option>Afternoon (2–5 pm)</option><option>Evening (5–8 pm)</option><option>Night (8–10:30 pm)</option></select></label>
+<details class="card" style="margin-top:16px;padding:16px 18px;box-shadow:none"><summary style="font-weight:700;cursor:pointer" data-sw="Unaagiza na majirani? Okoa kwenye usafiri">Ordering with neighbours? Save on delivery</summary>
+<p class="small" id="group-note" style="margin:10px 0"></p>
+<div class="codebox"><label>Group code<input id="group-code" maxlength="10" placeholder="e.g. GRP-7KQ2" style="text-transform:uppercase"></label><button class="btn dark" type="button" id="group-new">Start a group</button></div><button class="btn ghost sm" type="button" id="group-cancel" hidden style="margin-top:10px">Cancel group code</button><p class="msg" id="group-msg"></p></details>
+</div>
+
+<div class="card stepbox"><div class="stephead"><span class="stepno">4</span><h2 data-sw="Mawasiliano na malipo">Contact and payment</h2></div>
+<div class="fields">
+<label>Mobile number<input name="phone" id="phone" type="tel" inputmode="tel" required maxlength="16" placeholder="07XX XXX XXX" autocomplete="tel"></label>
+<label>Your name<input name="name" id="oname" required minlength="2" maxlength="60" placeholder="e.g. Wanjiru" autocomplete="given-name"></label>
+</div><p class="msg" id="phone-msg"></p>
+<div class="q" style="margin-top:16px" data-sw="Utalipaje?">How will you pay?</div>
+<div class="opts">
+<label class="opt"><input type="radio" name="pay" value="M-Pesa on delivery" checked><span><b>M-Pesa on delivery</b><span class="small till-txt">Pay to the till when the rider arrives</span></span></label>
+<label class="opt"><input type="radio" name="pay" value="M-Pesa now"><span><b>M-Pesa now</b><span class="small">Pay after we confirm stock, then send us the code</span></span></label>
+<label class="opt"><input type="radio" name="pay" value="Cash on delivery"><span><b data-sw="Pesa taslimu">Cash on delivery</b><span class="small">Have the exact amount ready</span></span></label>
+<label class="opt"><input type="radio" name="pay" value="Lipa Pamoja"><span><b>Lipa Pamoja</b><span class="small" data-sw="Gawanya bili na wengine 2 hadi 5">Split the bill with 2 to 5 people. We dispatch when everyone has paid.</span></span></label>
+</div>
+<div id="pamoja-box" hidden class="note green"><label>Split between<select id="pamoja-n"><option value="2">2 people</option><option value="3">3 people</option><option value="4">4 people</option><option value="5">5 people</option></select></label><div id="pamoja-names" class="fields" style="margin-top:10px"></div></div>
+<div class="q" style="margin-top:18px" data-sw="Mpe mpanda tip?">Tip your rider?</div><div class="seg" id="tips"></div>
+<label id="tipnote-wrap" hidden style="margin-top:8px">Message for your rider (optional)<input id="tip-note" maxlength="100" placeholder="e.g. Asante for always coming early!"></label>
+<label class="opt" style="margin-top:6px"><input type="checkbox" id="is-gift"><span><b data-sw="Tuma kama zawadi">Send as a gift</b><span class="small">Gas for mum, a friend or a neighbour. Enter their address in step 3.</span></span></label>
+<div id="gift-box" hidden class="note"><div class="fields"><label>Their name<input id="g-name" maxlength="40" placeholder="e.g. Mama Njeri"></label><label>Their phone<input id="g-phone" type="tel" maxlength="16" placeholder="07XX XXX XXX"></label><label class="full">Gift message (optional)<input id="g-msg" maxlength="120" placeholder="e.g. Happy birthday Mum!"></label></div></div>
+<label class="full" style="margin-top:16px">Note for the rider (optional)<textarea name="note" maxlength="200" placeholder="e.g. call me at the gate"></textarea></label>
+<label class="check"><input type="checkbox" name="terms" id="terms"> <span>I confirm my details are correct and agree that GasFika may contact me on this number about my order.</span></label>
+<button class="btn wide" type="submit" id="place" data-sw="Kagua na utume oda →">Review and send order →</button>
+<p class="msg" id="omsg" role="status"></p>
+</div></form></div>
+<aside class="card summary"><span class="eyebrow" data-sw="Oda yako">Your order</span><div id="sum"></div>
+<div class="codebox"><label>Promo or referral code<input id="code" maxlength="20" placeholder="e.g. JUJA100" style="text-transform:uppercase"></label><button class="btn dark" type="button" id="code-apply">Apply</button></div><p class="msg" id="code-msg"></p>
+<div id="stamp-box" style="margin-top:16px"></div>
+<p class="small" id="sum-foot" style="margin-top:14px"></p></aside>
+</div></div>
+<div class="mbar"><div><span id="mb-item">Your order</span><strong id="mb-total">KSh 0</strong></div><button class="btn" type="button" id="mb-go">Continue</button></div>
+</section>
+
+<section id="sent" class="page" data-page hidden><div class="wrap" style="padding-top:40px"><div class="narrow" id="sent-body"></div></div></section>
+
+<!-- ================= ACCESSORIES ================= -->
+<section id="accessories" class="page" data-page hidden>
+<div class="banner bleed on-dark"><img class="bg" src="img/kitchen.jpg" alt="" style="object-position:center 60%"><div class="shade"></div><div class="wrap"><span class="eyebrow" data-sw="Vifaa">Accessories</span><h1 data-sw="Hosi, regulator na meko">Hoses, regulators and burners</h1><p data-sw="Vinaletwa pamoja na gesi yako kwa ada moja ya usafiri.">Delivered with your gas for one delivery fee. Replace your hose every two years.</p></div></div>
+<div class="wrap"><div class="acc-grid" id="acc-grid"></div>
+<div class="alert" id="basket" hidden style="position:sticky;bottom:16px;margin-top:20px"></div></div>
+</section>
+
+<!-- ================= OFFERS ================= -->
+<section id="offers" class="page" data-page hidden>
+<div class="banner bleed on-dark"><img class="bg" src="img/flame.jpg" alt=""><div class="shade"></div><div class="wrap"><span class="eyebrow" data-sw="Ofa">Offers and rewards</span><h1 data-sw="Pika zaidi, lipa kidogo">Cook more, pay less</h1><p data-sw="Ofa, pointi za Moto Rewards, zawadi na Lipa Pamoja.">Current offers, Moto Rewards points and levels, scratch-card wins, refer-a-neighbour rewards and Lipa Pamoja.</p></div></div>
+<div class="wrap">
+<h2 class="rv" data-sw="Ofa zinazoendelea">Running now</h2><div class="promo-list rv" id="promo-list"></div>
+<div class="loyal rv" style="margin-top:40px">
+<div class="card pad"><span class="eyebrow">Moto Rewards</span><h3 data-sw="Pointi kwa kila kilo, kwenye nambari yako">Points on every kilo, on your phone number</h3><div id="loy-box" style="margin-top:14px"></div><div id="loy-tiers"></div></div>
+<div style="display:grid;gap:16px;align-content:start"><div class="card pad"><span class="eyebrow" data-sw="Zawadi zangu">My rewards</span><h3>Scratch-card wins</h3><div id="rewards-list"></div></div>
+<div class="card pad"><span class="eyebrow" data-sw="Mlete jirani">Refer a neighbour</span><h3 id="ref-title">You both get KSh 50 off</h3><div id="ref-body"></div></div></div>
+</div>
+<div class="loyal rv" style="margin-top:16px"><div id="pw-box"></div><div id="lb-box"></div></div>
+<div class="card pad rv" style="margin-top:16px"><span class="eyebrow">Lipa Pamoja</span><h3 data-sw="Gawanya oda moja kati ya watu 2 hadi 5">Split one order between 2 and 5 people</h3>
+<ul class="ticks" style="margin-top:12px"><li>Choose "Lipa Pamoja" when paying and pick how many people are sharing.</li><li>Each person gets their share and the till number on WhatsApp.</li><li>Track who has paid under My orders. We dispatch once everyone has paid.</li></ul><a class="btn dark" href="#order">Start a shared order</a></div>
+</div>
+</section>
+
+<!-- ================= POLE POLE ================= -->
+<section id="pole-pole" class="page" data-page hidden>
+<div class="banner bleed on-dark"><img class="bg" src="img/red.jpg" alt="" style="object-position:center 40%"><div class="shade"></div><div class="wrap"><span class="eyebrow">Lipa Pole Pole</span><h1 data-sw="Lipa kidogo kidogo. Pika bila wasiwasi.">Pay bit by bit. Cook without stress.</h1><p data-sw="Weka akiba kwa M-Pesa kila siku au wiki. Ukimaliza kulipa, tunaleta.">Save towards a refill or a new cylinder with small daily or weekly M-Pesa payments. Once it's fully paid, we deliver.</p></div></div>
+<div class="wrap"><div class="two">
+<form id="ppform" class="card stepbox" novalidate><div class="stephead"><span class="stepno">1</span><h2>Build your plan</h2></div>
+<div class="fields"><label class="full">What are you saving for?<select id="pp-product"></select></label><label>Delivery area<select id="pp-zone"></select></label><label>How often will you pay?<select id="pp-freq"><option value="daily">Daily</option><option value="weekly">Weekly</option></select></label><label class="full">Amount each time (KSh)<input id="pp-amount" type="number" min="50" step="10" value="100" inputmode="numeric"></label></div>
+<div class="seg" id="pp-quick"></div>
+<div class="stephead" style="margin-top:12px"><span class="stepno">2</span><h2>Your details</h2></div>
+<div class="fields"><label>Mobile number (M-Pesa)<input id="pp-phone" type="tel" inputmode="tel" maxlength="16" placeholder="07XX XXX XXX"></label><label>Your name<input id="pp-name" maxlength="60" placeholder="e.g. Otieno"></label><label class="full">Estate, apartment or building<input id="pp-estate" maxlength="80" placeholder="e.g. Kalimoni, near the primary school"></label></div>
+<label class="check"><input type="checkbox" id="pp-terms"> <span>I understand the cylinder is delivered once the full amount is paid, and I can ask for my savings back at any time.</span></label>
+<button class="btn wide" type="submit">Start my plan →</button><p class="msg" id="pp-msg" role="status"></p></form>
+<aside class="card side" id="pp-out"></aside></div>
+<div id="my-plans-wrap" hidden><h2 style="margin-top:40px">My savings plans</h2><p class="small">Saved on this phone. Each payment you add is sent to GasFika on WhatsApp so we can confirm it against the till.</p><div class="plans" id="my-plans"></div></div>
+<div class="faq" style="margin-top:40px"><h2>Questions</h2>
+<details class="card"><summary>How do I pay?</summary><p class="till-steps">M-Pesa → Lipa na M-Pesa → Buy Goods and Services → enter the till number → amount → PIN. Then add the M-Pesa code to your plan here.</p></details>
+<details class="card"><summary>What if prices change while I'm saving?</summary><p>Your plan price is held for 60 days from the day you start. After that, the balance follows the current price.</p></details>
+<details class="card"><summary>Can I stop or get my money back?</summary><p>Yes. Message us on WhatsApp and we refund what you've paid to your M-Pesa number, or move it to another cylinder.</p></details>
+<details class="card"><summary>Can I pay more on some days?</summary><p>Yes. Pay any amount any day; your plan finishes sooner.</p></details></div>
+</div></section>
+
+<!-- ================= BUSINESS ================= -->
+<section id="business" class="page" data-page hidden>
+<div class="banner bleed on-dark" style="min-height:460px"><img class="bg" src="img/mall.jpg" alt=""><div class="shade"></div><div class="wrap"><span class="eyebrow" data-sw="Kwa hoteli na biashara">For hotels, restaurants, schools and hostels</span><h1 data-sw="Jiko lako halitakosa gesi">Your kitchen never runs out</h1><p data-sw="Tunapanga usambazaji wa 50 kg kulingana na matumizi yako.">We size a scheduled 50 kg supply to your kitchen, keep a spare on site and bill you monthly.</p><div class="acts" style="margin-top:24px"><a class="btn" href="#biz-calc" data-sw="Kadiria mahitaji yako">Estimate my needs</a></div></div></div>
+<div class="wrap">
+<div class="why rv">
+<div class="card"><b>Scheduled drops</b><p>Fixed delivery days and time windows that fit your kitchen, before you run low.</p></div>
+<div class="card"><b>Spare on site</b><p>A full standby cylinder stays with you, so a change-over never stops service.</p></div>
+<div class="card"><b>Business pricing</b><p id="biz-why-disc">Volume discount and free delivery on every scheduled drop.</p></div>
+<div class="card"><b>Priority top-ups</b><p>An emergency line ahead of household orders, day and evening.</p></div>
+</div>
+<div id="biz-acct"></div>
+<div class="biz-calc" id="biz-calc" style="margin-top:40px">
+<form id="bizform" class="card stepbox" novalidate><div class="stephead"><span class="stepno">1</span><h2>Your kitchen</h2></div>
+<div class="fields">
+<label>Type of business<select id="bz-type"><option value="hotel">Hotel or guest house</option><option value="restaurant">Restaurant or café</option><option value="school">School kitchen</option><option value="hostel">Hostel or canteen</option><option value="other">Other</option></select></label>
+<label>Meals cooked per day<input id="bz-meals" type="number" min="10" step="10" value="150" inputmode="numeric"></label>
+<label>Days open per week<select id="bz-days"><option>5</option><option>6</option><option selected>7</option></select></label>
+<label>Cylinders you use now<select id="bz-cur"><option value="13">13 kg cylinders</option><option value="50" selected>50 kg cylinders</option><option value="mix">A mix</option></select></label>
+<label>Preferred brand<select id="bz-brand"></select></label>
+<label>Area<select id="bz-zone"></select></label>
+</div>
+<div class="stephead" style="margin-top:18px"><span class="stepno">2</span><h2>Apply for a supply account</h2></div>
+<div class="fields">
+<label>Business name<input id="bz-name" maxlength="80" placeholder="e.g. Savannah Bites Restaurant"></label>
+<label>Contact person<input id="bz-contact" maxlength="60" placeholder="e.g. Joyce Wambui"></label>
+<label>Mobile number<input id="bz-phone" type="tel" maxlength="16" placeholder="07XX XXX XXX"></label>
+<label>KRA PIN (for invoices)<input id="bz-kra" maxlength="11" placeholder="e.g. P051234567X" style="text-transform:uppercase"></label>
+<label class="full">Location and delivery access<input id="bz-loc" maxlength="120" placeholder="e.g. Juja Town, behind Naivas, kitchen entrance at the back"></label>
+<label>Billing<select id="bz-bill"><option>Monthly invoice</option><option>Pay per delivery</option></select></label>
+<label>Preferred delivery time<select id="bz-time"><option>Early morning (6–8 am)</option><option>Mid-morning (9–11 am)</option><option>Afternoon (2–4 pm)</option></select></label>
+</div>
+<label class="check"><input type="checkbox" id="bz-terms"> <span>I agree to GasFika's supply terms. Cylinders on site remain GasFika's property until paid for.</span></label>
+<button class="btn wide" type="submit">Request supply account →</button><p class="msg" id="bz-msg" role="status"></p></form>
+<aside class="card reco" id="bz-out"></aside></div>
+</div></section>
+
+<!-- ================= MY GAS ================= -->
+<section id="my-gas" class="page" data-page hidden>
+<div class="banner bleed on-dark"><img class="bg" src="img/kitchen.jpg" alt="" style="object-position:center 70%"><div class="shade"></div><div class="wrap"><span class="eyebrow" data-sw="Gesi yangu">My gas</span><h1 data-sw="Gesi yangu itadumu kwa muda gani?">How long will my gas last?</h1><p data-sw="Rekodi kila mtungi. Tunakadiria siku kwa matumizi ya kawaida.">Log every cylinder you buy. We estimate how many days it lasts with normal cooking and learn from how long yours really last.</p></div></div>
+<div class="wrap"><div id="mg-alert"></div><div id="mg-now"></div><div class="kpis" id="mg-kpis"></div>
+<div class="two" style="grid-template-columns:1fr 1fr;margin-bottom:20px">
+<form id="wform" class="card stepbox"><span class="eyebrow" data-sw="Pima gesi yako">Weigh your gas</span><h2>Exact gas left</h2><p class="small">Stand on a bathroom scale holding the cylinder, then without it. Or weigh it alone. The empty weight is stamped on the collar as TW.</p>
+<div class="fields"><label>Cylinder weight now (kg)<input id="w-now" type="number" step="0.1" min="0" inputmode="decimal" placeholder="e.g. 13.4"></label><label>TW stamped on collar (kg)<input id="w-tw" type="number" step="0.1" min="0" inputmode="decimal" placeholder="e.g. 9.8"></label></div>
+<button class="btn dark" style="margin-top:14px">Work it out</button><div id="w-out" aria-live="polite"></div></form>
+<div class="card stepbox"><span class="eyebrow" data-sw="Okoa gesi">Gas saver coach</span><h2>Make it last longer</h2><p class="small">Tick what you already do or will start doing.</p><div id="coach"></div><div id="coach-out"></div></div></div>
+<div class="two" style="grid-template-columns:1fr 1fr">
+<form id="mgform" class="card stepbox"><h2>Log a cylinder</h2><div class="fields">
+<label>Date connected<input type="date" id="mg-date" required></label><label>Bought from<select id="mg-from"><option>GasFika</option><option>Another shop</option></select></label>
+<label>Brand<select id="mg-brand"></select></label><label>Size<select id="mg-size"><option>6 kg</option><option>13 kg</option></select></label>
+<label class="full">Price paid (KSh)<input type="number" id="mg-price" min="0" inputmode="numeric" placeholder="e.g. 1,350"></label></div>
+<button class="btn dark wide" style="margin-top:16px">Add to my log</button><p class="msg" id="mg-msg" role="status"></p></form>
+<div><div class="card stepbox"><h2>Your kitchen</h2><p class="small">Normal use means two cooked meals a day plus tea.</p><div class="fields">
+<label>People who eat at home<select id="mg-people"><option value="1">1</option><option value="2">2</option><option value="3">3–4</option><option value="5">5 or more</option></select></label>
+<label>Cooking<select id="mg-use"><option value="0.75">Light · tea, quick meals</option><option value="1" selected>Normal · two meals a day</option><option value="1.35">Heavy · githeri, beans, big meals</option></select></label></div>
+<h3 style="margin-top:18px">How long a cylinder lasts you</h3><div class="lasts" id="mg-guide"></div></div>
+<div class="card stepbox" id="sub-box"></div><div class="card stepbox"><span class="eyebrow">QR reorder sticker</span><h3>Stick it on your cylinder</h3><p class="small">Print a sticker with a QR code. Scan it when your gas runs out to reorder your usual cylinder in seconds.</p><button class="btn dark" type="button" id="sticker-btn">Download sticker (PDF)</button></div></div></div>
+<h2 style="margin-top:30px">My cylinder history</h2><div class="scroll"><table class="table" id="mg-table"></table></div>
+<p class="small" style="margin-top:10px">Saved on this phone. Estimates are a guide: burner size, cooking habits and leaks all change how long gas lasts.</p>
+</div></section>
+
+<!-- ================= GAS CHAMA ================= -->
+<section id="chama" class="page" data-page hidden>
+<div class="banner bleed on-dark"><img class="bg" src="img/stack.jpg" alt=""><div class="shade"></div><div class="wrap"><span class="eyebrow">Gas Chama</span><h1 data-sw="Chama ya gesi: mmoja kila wiki">Pool together. One full cylinder every week.</h1><p>Start a gas chama with friends, family or workmates. Everyone contributes a small amount each week and one member gets a full cylinder delivered, in turn, until everyone has had theirs.</p></div></div>
+<div class="wrap"><div class="two"><form id="chform" class="card stepbox" novalidate><div class="stephead"><span class="stepno">1</span><h2>Set up your chama</h2></div>
+<div class="fields"><label class="full">Chama name<input id="ch-name" maxlength="40" placeholder="e.g. Kalimoni Mamas"></label><label class="full">Cylinder each member receives<select id="ch-product"></select></label><label>Delivery area<select id="ch-zone"></select></label><label>Members<select id="ch-n"><option>2</option><option>3</option><option selected>4</option><option>5</option><option>6</option><option>8</option><option>10</option></select></label></div>
+<div class="stephead" style="margin-top:16px"><span class="stepno">2</span><h2>Members, in receiving order</h2></div><div class="fields" id="ch-members"></div>
+<button class="btn wide" style="margin-top:18px">Start our chama →</button><p class="msg" id="ch-msg"></p></form><aside class="card side" id="ch-out"></aside></div>
+<div id="my-chamas-wrap" hidden><h2 style="margin-top:40px">My chamas</h2><p class="small">Tick each contribution as it comes in. Saved on this phone.</p><div class="plans" id="my-chamas"></div></div></div></section>
+
+<!-- ================= SELL EMPTY ================= -->
+<section id="sell" class="page" data-page hidden>
+<div class="banner bleed on-dark"><img class="bg" src="img/rack.jpg" alt=""><div class="shade"></div><div class="wrap"><span class="eyebrow" data-sw="Uza mtungi mtupu">Cylinder buy-back</span><h1 data-sw="Uza mtungi wako mtupu">Sell your spare empty cylinder</h1><p>Got an empty you no longer use? Get cash, or more off your next refill. We collect it from your door.</p></div></div>
+<div class="wrap"><div class="sell-grid"><form class="card pad" id="sell-form" novalidate>
+<div class="fields"><label>Brand<select id="sl-brand"></select></label><label>Size<select id="sl-size"><option>6 kg</option><option>13 kg</option></select></label>
+<label>Condition<select id="sl-cond"><option value="good">Good: clean, valve works</option><option value="fair">Fair: dents or rust</option><option value="poor">Poor: old or stiff valve</option></select></label><label>How many<select id="sl-qty"><option>1</option><option>2</option><option>3</option></select></label>
+<label>Area<select id="sl-zone"></select></label><label>Estate or building<input id="sl-estate" maxlength="80" placeholder="e.g. Highpoint Court"></label>
+<label>Your name<input id="sl-name" maxlength="60" placeholder="e.g. Kevin"></label><label>Mobile number<input id="sl-phone" type="tel" maxlength="16" placeholder="07XX XXX XXX"></label></div>
+<div class="q" style="margin-top:16px">How do you want it?</div><div class="opts"><label class="opt"><input type="radio" name="sl-way" value="cash" checked><span><b>Cash or M-Pesa</b><span class="small">Paid when the rider collects and checks it</span></span></label><label class="opt"><input type="radio" name="sl-way" value="credit"><span><b>Credit on a refill</b><span class="small" id="sl-credit-note">Worth more as money off a refill</span></span></label></div>
+<button class="btn wide" style="margin-top:16px">Send on WhatsApp</button><p class="msg" id="sl-msg"></p></form>
+<aside class="card pad sell-quote"><span class="eyebrow">Your quote</span><div id="sl-out"></div><p class="small">Final price after the rider checks the cylinder. We do not buy cylinders without a valve, or ones that are badly rusted or have been cut.</p></aside></div></div>
+</section>
+
+<!-- ================= ORDER AGAIN ================= -->
+<section id="again" class="page" data-page hidden><div class="wrap" style="padding-top:40px"><div class="narrow" id="again-body"></div></div></section>
+
+<!-- ================= HELP ================= -->
+<section id="help" class="page" data-page hidden>
+<div class="banner bleed on-dark"><img class="bg" src="img/road.jpg" alt=""><div class="shade"></div><div class="wrap"><span class="eyebrow" data-sw="Huduma kwa wateja">Customer service</span><h1 data-sw="Tuko hapa kukusaidia">We're here to help</h1><p>Questions, a problem with an order, or a refund. Reach a real person on WhatsApp or by phone.</p></div></div>
+<div class="wrap">
+<div class="contact-row rv"><a class="card contact" id="hc-wa" target="_blank" rel="noopener"><span class="ci wa"><img src="img/whatsapp.png" alt=""></span><b>WhatsApp chat</b><span class="small" id="hc-wa-num"></span><span class="small">Fastest reply</span></a><div class="card contact"><span class="ci">☎</span><b>Call us</b><span class="small" id="hc-call"></span><span class="small">5:00 am – 10:30 pm daily</span></div><div class="card contact"><span class="ci">SMS</span><b>Text us</b><span class="small" id="hc-sms"></span></div><a class="card contact urgent" href="#areas"><span class="ci">!</span><b>Smell gas?</b><span class="small">Safety steps now</span></a></div>
+<div class="two" style="margin-top:30px"><div><h2>Common questions</h2><input id="faq-q" type="search" placeholder="Search, e.g. refund, delivery code, leak" data-sw-ph="Tafuta, mfano: refund, nambari"><div class="faq" id="faq" style="margin-top:14px"></div></div>
+<form id="tkform" class="card stepbox side" novalidate><span class="eyebrow">Report a problem</span><h2>Open a support ticket</h2><div class="fields">
+<label class="full">What happened?<select id="tk-type"></select></label><label class="full">Which order?<select id="tk-order"></select></label><label class="full">Details<textarea id="tk-details" maxlength="500" placeholder="Tell us what went wrong"></textarea></label>
+<label>Your name<input id="tk-name" maxlength="40"></label><label>Phone to call back<input id="tk-phone" type="tel" maxlength="16" placeholder="07XX XXX XXX"></label><label class="full">Contact me by<select id="tk-pref"><option>WhatsApp</option><option>Phone call</option><option>SMS</option></select></label></div>
+<button class="btn wide" style="margin-top:16px">Submit ticket</button><p class="msg" id="tk-msg" role="status"></p></form></div>
+<div id="my-tickets-wrap" hidden><h2 style="margin-top:40px">My tickets</h2><div class="plans" id="my-tickets"></div></div></div></section>
+
+<!-- ================= ORDERS / TRACK ================= -->
+<section id="track" class="page" data-page hidden>
+<div class="banner bleed on-dark"><img class="bg" src="img/road.jpg" alt=""><div class="shade"></div><div class="wrap"><span class="eyebrow" data-sw="Oda zangu">My orders</span><h1 data-sw="Fuatilia oda yako">Track your orders</h1><p>Orders placed on this phone, with your delivery code, Lipa Pamoja payments and rider rating.</p></div></div>
+<div class="wrap narrow"><form class="card codebox pad" id="tform" style="margin-top:0"><label>Find an order<input id="tcode" placeholder="Order number, e.g. GF-261215-7KQ2"></label><button class="btn dark">Find</button></form>
+<div id="tlist" style="display:grid;gap:16px;margin-top:16px"></div></div></section>
+
+<!-- ================= ACCOUNT ================= -->
+<section id="signup" class="page" data-page hidden>
+<div class="banner bleed on-dark"><img class="bg" src="img/flame.jpg" alt=""><div class="shade"></div><div class="wrap"><span class="eyebrow">My GasFika</span><h1 data-sw="Fungua akaunti yako">Create your account</h1><p data-sw="Hifadhi anwani na mtungi wako mara moja.">Save your address and cylinder once. Reorder in one tap, collect stamps and get your referral code.</p></div></div>
+<div class="wrap"><div class="two" id="su-wrap">
+<form id="suform" class="card stepbox" novalidate><h2>Your details</h2><div class="fields">
+<label>Your name<input id="su-name" maxlength="60" placeholder="e.g. Wanjiru Kamau" autocomplete="name"></label><label>Mobile number<input id="su-phone" type="tel" inputmode="tel" maxlength="16" placeholder="07XX XXX XXX" autocomplete="tel"></label>
+<label>Delivery area<select id="su-zone"></select></label><label>Estate, apartment or building<input id="su-estate" maxlength="80" placeholder="e.g. Sunrise Apartments, Block C"></label>
+<label>House / gate details<input id="su-house" maxlength="60" placeholder="e.g. House 14, blue gate"></label><label>Nearest landmark<input id="su-landmark" maxlength="80" placeholder="e.g. opposite the Shell station"></label></div>
+<h2 style="margin-top:24px">Your cylinder</h2><div class="fields">
+<label>Brand<select id="su-brand"></select></label><label>Size<select id="su-size"><option>6 kg</option><option>13 kg</option></select></label>
+<label>People in your home<select id="su-people"><option value="1">1</option><option value="2">2</option><option value="3" selected>3–4</option><option value="5">5 or more</option></select></label><label>Last refill<input id="su-last" type="date"></label>
+<label class="full">Referral code from a neighbour (optional)<input id="su-ref" maxlength="20" placeholder="e.g. WANJIRU678" style="text-transform:uppercase"></label></div>
+<label class="check"><input type="checkbox" id="su-wa" checked> <span>Send me a WhatsApp reminder before my gas runs out.</span></label>
+<label class="check"><input type="checkbox" id="su-terms"> <span>I agree that GasFika may keep these details to deliver my orders and contact me about them.</span></label>
+<button class="btn wide" type="submit">Create account</button><p class="msg" id="su-msg" role="status"></p></form>
+<aside class="card side" style="padding:0;overflow:hidden"><img src="img/kitchen.jpg" alt="" style="width:100%;height:240px;object-fit:cover;display:block"><div style="padding:24px"><h3>Why sign up</h3><ul class="ticks"><li>Address and cylinder fill in automatically</li><li>Reorder your usual cylinder in one tap</li><li>Loyalty stamps and your own referral code</li><li>A reminder before your gas runs out</li></ul></div></aside></div>
+<div id="acct" hidden></div></div></section>
+
+<!-- ================= AREAS & SAFETY ================= -->
+<section id="areas" class="page" data-page hidden>
+<div class="banner bleed on-dark"><img class="bg" src="img/mall.jpg" alt=""><div class="shade"></div><div class="wrap"><span class="eyebrow" data-sw="Usafiri na usalama">Delivery and safety</span><h1 data-sw="Tunakoleta">Where we deliver</h1><p>One flat delivery fee per area, whatever you order.</p></div></div>
+<div class="wrap"><div class="split rv" style="background:var(--ink);color:#fff"><img class="cover" src="img/road.jpg" alt="Thika Superhighway near Juja" loading="lazy"><div class="bleed-in on-dark"><span class="eyebrow">Delivery fees</span><h2>Across Juja</h2><p>Outside these areas? Message us on WhatsApp and we'll tell you if we can reach you.</p><ul class="zones" id="zones"></ul></div></div>
+<h2 style="margin-top:60px" class="rv">Every cylinder is checked before it leaves</h2>
+<ul class="safety-list rv"><li class="card"><b>Licensed supply only</b>Cylinders come from licensed LPG suppliers, never decanted or refilled by hand.</li><li class="card"><b>Right brand, right size</b>We confirm your empty cylinder before we swap it.</li><li class="card"><b>Check the seal</b>Don't accept a cylinder with a broken or missing seal.</li><li class="card"><b>Delivery code</b>Only hand over your empty and pay after the rider gives the right order and you give your 4-digit code.</li><li class="card"><b>Hose and regulator</b>Replace a cracked or old hose. Never use a cylinder lying on its side.</li><li class="card"><b>Protect your PIN</b>Our riders will never ask for your M-Pesa PIN.</li></ul>
+<div class="emerg"><h3>Smell gas?</h3><p style="margin:0">Turn off the regulator. Don't touch switches, phones or flames near it. Open doors and windows and step outside. If there is a fire, call 999 or 112.</p></div></div></section>
+
+<!-- ================= ACCOUNTS ================= -->
+<section id="accounts" class="page" data-page hidden>
+<div class="acx" id="ac-app" hidden></div>
+</section>
+
+<!-- ================= RIDER ================= -->
+<section id="rider" class="page" data-page hidden>
+<div class="login-wrap" id="rd-login"><div class="login-art on-dark"><img class="bg" src="img/road.jpg" alt=""><div class="shade"></div>
+<a class="logo" href="#home" style="color:#fff"><img class="logo-img" src="img/logo.png" alt="">GasFika</a>
+<div><span class="eyebrow">Riders</span><h2>Your jobs, your earnings, one screen.</h2><p>See today's deliveries, call and find customers, confirm with their code and record payment.</p></div></div>
+<div class="login-box"><form id="rd-form" novalidate><h2 style="font-size:32px">Rider sign in</h2><p class="small">Use the phone number the shop registered for you and your 4-digit rider PIN.</p>
+<label>Phone number<input id="rd-phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="07XX XXX XXX"></label>
+<label style="margin-top:14px">Rider PIN<input id="rd-pin" type="password" inputmode="numeric" maxlength="4" autocomplete="current-password" placeholder="4 digits"></label>
+<button class="btn wide" style="margin-top:20px">Sign in</button><p class="msg" id="rd-msg" role="status"></p>
+<p class="small" style="margin-top:24px"><a href="#home">← Back to the shop</a></p></form></div></div>
+<div class="wrap rd-wrap" id="rd-app" hidden></div>
+</section>
+
+<!-- ================= ADMIN ================= -->
+<section id="admin" class="page" data-page hidden>
+<div class="login-wrap" id="adm-login"><div class="login-art on-dark"><img class="bg" src="img/stack.jpg" alt=""><div class="shade"></div>
+<a class="logo" href="#home" style="color:#fff"><img class="logo-img" src="img/logo.png" alt="">GasFika</a>
+<div><span class="eyebrow">GasFika</span><h2>Staff area</h2><p>Authorised staff only. Activity is recorded.</p></div></div>
+<div class="login-box"><form id="lform" novalidate><h2 style="font-size:32px">Staff sign in</h2><p class="small">Authorised staff only.</p>
+<label>Username<input id="l-user" autocomplete="username" required></label>
+<label style="margin-top:14px">Password<input id="l-pass" type="password" autocomplete="current-password" required></label>
+<button class="btn wide" style="margin-top:20px">Sign in</button><p class="msg" id="l-msg" role="status"></p>
+<p class="small" style="margin-top:24px"><a href="#home">← Back to the shop</a></p></form></div></div>
+<div class="wrap" id="adm-must" hidden></div>
+<div class="adm" id="adm" hidden>
+<aside class="adm-side" id="adm-side"></aside>
+<div class="adm-main"><div class="adm-top"><div><p id="adm-hello" class="adm-hello"></p><h1 id="adm-title">Dashboard</h1></div><div class="acts" id="adm-acts"></div></div><div id="adm-body"></div></div>
+</div>
+</section>
+</main>
+<section id="receipt" class="receipt" hidden></section>
+<div id="toast" role="status" hidden></div>
+<div class="fab-wrap"><div id="fab-panel" class="card" hidden><b>Need help?</b><a id="fab-wa" target="_blank" rel="noopener"><img src="img/whatsapp.png" alt="" class="wa-ico"> Chat on WhatsApp</a><a href="#track">📦 Track my order</a><a href="#help">🛠 Report a problem</a><a href="#areas">⚠️ I smell gas</a></div><button id="fab" aria-expanded="false" aria-controls="fab-panel" aria-label="Help"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H8l-4 4z" fill="currentColor"/></svg><span>Help</span></button></div>
+
+<footer><div class="wrap foot">
+<div><a class="logo" href="#home"><img class="logo-img" src="img/logo.png" alt="">GasFika</a><p style="font-size:15px;margin-top:14px;max-width:340px">Cooking gas, accessories and business supply for Juja, Kiambu County.</p></div>
+<div><h4>Shop</h4><ul><li><a href="#order">Order gas</a></li><li><a href="#accessories">Accessories</a></li><li><a href="#offers">Offers and rewards</a></li><li><a href="#business">For business</a></li></ul></div>
+<div><h4>Pay and save</h4><ul><li><a href="#pole-pole">Lipa Pole Pole</a></li><li><a href="#offers">Lipa Pamoja</a></li><li><a href="#chama">Gas Chama</a></li><li><a href="#my-gas">My gas tracker</a></li><li><a href="#track">My orders</a></li><li><a href="#sell">Sell an empty cylinder</a></li></ul></div>
+<div><h4>Contact</h4><ul><li><a id="foot-wa" target="_blank" rel="noopener" class="foot-wa">WhatsApp</a></li><li id="foot-till">Buy Goods Till</li><li id="foot-hours">Open daily 5:00 am – 10:30 pm</li><li><a href="#areas">Delivery and safety</a></li><li><a href="#help">Customer service</a></li><li><a href="#signup">My account</a></li></ul></div>
+</div><div class="wrap foot-base"><span>© 2026 GasFika · Juja, Kiambu County</span><span>Lipa na M-Pesa · Buy Goods</span></div></footer>
+
+<script src="js/data.js"></script>
+<script src="js/core.js"></script>
+<script src="js/shop.js"></script>
+<script src="js/extra.js"></script>
+<script src="js/customer.js"></script>
+<script src="js/business.js"></script>
+<script src="js/admin.js"></script>
+<script src="js/rider.js"></script>
+<script src="js/accounts.js"></script>
+<script src="js/security.js"></script>
+<script src="js/polish.js"></script>
+<script src="js/more.js"></script>
+<script src="js/sync.js"></script>
+<script src="js/github.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

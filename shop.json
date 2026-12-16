@@ -1,0 +1,322 @@
+{
+  "_note": "GasFika catalogue. Edit prices, stock, promotions, delivery fees and contacts here, then Commit. The website reads this file every time it opens.",
+  "updated": "2026-12-16",
+  "products": [
+    {
+      "sku": "kgas-6",
+      "brand": "K-Gas",
+      "size": "6 kg",
+      "kind": "refill",
+      "price": 1350,
+      "stock": 24,
+      "cost": 1160,
+      "low": 6
+    },
+    {
+      "sku": "kgas-13",
+      "brand": "K-Gas",
+      "size": "13 kg",
+      "kind": "refill",
+      "price": 3200,
+      "stock": 11,
+      "cost": 2790,
+      "low": 4
+    },
+    {
+      "sku": "pro-6",
+      "brand": "ProGas",
+      "size": "6 kg",
+      "kind": "refill",
+      "price": 1350,
+      "stock": 18,
+      "cost": 1170,
+      "low": 6
+    },
+    {
+      "sku": "pro-13",
+      "brand": "ProGas",
+      "size": "13 kg",
+      "kind": "refill",
+      "price": 3200,
+      "stock": 9,
+      "cost": 2800,
+      "low": 4
+    },
+    {
+      "sku": "total-6",
+      "brand": "TotalEnergies",
+      "size": "6 kg",
+      "kind": "refill",
+      "price": 1350,
+      "stock": 21,
+      "cost": 1165,
+      "low": 6
+    },
+    {
+      "sku": "total-13",
+      "brand": "TotalEnergies",
+      "size": "13 kg",
+      "kind": "refill",
+      "price": 3150,
+      "stock": 12,
+      "cost": 2760,
+      "low": 4
+    },
+    {
+      "sku": "afri-6",
+      "brand": "Afrigas",
+      "size": "6 kg",
+      "kind": "refill",
+      "price": 1400,
+      "stock": 8,
+      "cost": 1210,
+      "low": 5
+    },
+    {
+      "sku": "afri-13",
+      "brand": "Afrigas",
+      "size": "13 kg",
+      "kind": "refill",
+      "price": 2900,
+      "stock": 3,
+      "cost": 2540,
+      "low": 4
+    },
+    {
+      "sku": "total-new-6",
+      "brand": "TotalEnergies",
+      "size": "6 kg",
+      "kind": "new",
+      "price": 3370,
+      "stock": 7,
+      "cost": 2990,
+      "low": 3
+    },
+    {
+      "sku": "total-new-13",
+      "brand": "TotalEnergies",
+      "size": "13 kg",
+      "kind": "new",
+      "price": 6930,
+      "stock": 4,
+      "cost": 6250,
+      "low": 2
+    },
+    {
+      "sku": "kgas-50",
+      "brand": "K-Gas",
+      "size": "50 kg",
+      "kind": "business",
+      "price": 11800,
+      "stock": 6,
+      "cost": 10600,
+      "low": 2
+    },
+    {
+      "sku": "total-50",
+      "brand": "TotalEnergies",
+      "size": "50 kg",
+      "kind": "business",
+      "price": 11500,
+      "stock": 5,
+      "cost": 10350,
+      "low": 2
+    },
+    {
+      "sku": "afri-50",
+      "brand": "Afrigas",
+      "size": "50 kg",
+      "kind": "business",
+      "price": 11200,
+      "stock": 4,
+      "cost": 10100,
+      "low": 2
+    },
+    {
+      "sku": "pro-50",
+      "brand": "ProGas",
+      "size": "50 kg",
+      "kind": "business",
+      "price": 11900,
+      "stock": 3,
+      "cost": 10700,
+      "low": 2
+    }
+  ],
+  "accessories": [
+    {
+      "id": "hose",
+      "name": "Gas hose pipe, 1.5 m",
+      "note": "LPG hose, replace every 2 years",
+      "price": 450,
+      "stock": 30,
+      "icon": "hose",
+      "photo": "img/acc-hose.jpg"
+    },
+    {
+      "id": "clips",
+      "name": "Hose clips (pair)",
+      "note": "Stainless steel worm-drive clips",
+      "price": 60,
+      "stock": 60,
+      "icon": "clips",
+      "photo": "img/acc-clips.jpg"
+    },
+    {
+      "id": "reg13",
+      "name": "Regulator for 13 kg",
+      "note": "Low-pressure regulator with child lock",
+      "price": 1350,
+      "stock": 14,
+      "icon": "regulator",
+      "photo": "img/acc-reg13.jpg"
+    },
+    {
+      "id": "reg6",
+      "name": "Regulator for 6 kg",
+      "note": "Low-pressure safety regulator, boxed",
+      "price": 1100,
+      "stock": 12,
+      "icon": "regulator",
+      "photo": "img/acc-reg6.jpg"
+    },
+    {
+      "id": "meko",
+      "name": "Burner for 6 kg",
+      "note": "Brass valve burner that sits on the cylinder",
+      "price": 750,
+      "stock": 20,
+      "icon": "burner",
+      "photo": "img/acc-burner.jpg"
+    },
+    {
+      "id": "grill",
+      "name": "Pan support (grill) for 6 kg",
+      "note": "Steel ring pan support",
+      "price": 450,
+      "stock": 18,
+      "icon": "grill",
+      "photo": "img/acc-grill.jpg"
+    },
+    {
+      "id": "cooker2",
+      "name": "Glass-top cooker, 2 burners",
+      "note": "Tempered glass top, two brass burners. Use with a 13 kg cylinder and regulator",
+      "price": 3800,
+      "stock": 6,
+      "icon": "cooker",
+      "photo": "img/acc-cooker2.jpg"
+    },
+    {
+      "id": "lighter",
+      "name": "Spark gas lighter",
+      "note": "Push-trigger spark lighter, long nozzle, no fuel needed",
+      "price": 250,
+      "stock": 50,
+      "icon": "lighter",
+      "photo": "img/acc-lighter.jpg"
+    }
+  ],
+  "promos": [
+    {
+      "id": "p1",
+      "type": "gift",
+      "title": "Free gas lighter with every ProGas cylinder",
+      "brand": "ProGas",
+      "gift": "Gas lighter",
+      "active": true,
+      "start": "2026-12-01",
+      "end": "2027-01-31",
+      "used": 41
+    },
+    {
+      "id": "p2",
+      "type": "delivery",
+      "title": "Free delivery to JKUAT on Fridays",
+      "zone": "JKUAT / Gate A",
+      "weekday": 5,
+      "active": true,
+      "start": "2026-12-01",
+      "end": "2027-03-31",
+      "used": 18
+    },
+    {
+      "id": "p3",
+      "type": "delivery",
+      "title": "Free delivery on 2 or more cylinders",
+      "minQty": 2,
+      "active": true,
+      "start": "2026-12-01",
+      "end": "2027-02-28",
+      "used": 12
+    },
+    {
+      "id": "p4",
+      "type": "code",
+      "title": "KSh 100 off with code JUJA100",
+      "code": "JUJA100",
+      "amount": 100,
+      "min": 1300,
+      "limit": 300,
+      "active": true,
+      "start": "2026-12-01",
+      "end": "2027-01-31",
+      "used": 37
+    },
+    {
+      "id": "p5",
+      "type": "code",
+      "title": "5% off a new cylinder with code NEWHOME",
+      "code": "NEWHOME",
+      "percent": 5,
+      "kind": "new",
+      "limit": 100,
+      "active": true,
+      "start": "2026-12-01",
+      "end": "2027-02-28",
+      "used": 6
+    }
+  ],
+  "zones": {
+    "Juja Town": 80,
+    "JKUAT / Gate A": 80,
+    "Gachororo": 100,
+    "Highpoint": 100,
+    "Kalimoni": 120,
+    "Juja South": 120,
+    "Juja Farm": 180
+  },
+  "settings": {
+    "wa": "2541116992961",
+    "waShow": "0111 699 2961",
+    "callShow": "0111 699 2961",
+    "till": "842 3971",
+    "siteUrl": "https://mga-web90.github.io/gasfika/",
+    "openTime": "05:00",
+    "closeTime": "22:30",
+    "swapFee": 300,
+    "emergencyFee": 150,
+    "emergencyMins": 20,
+    "safetyFee": 100,
+    "groupMin": 3,
+    "groupDiscount": 50,
+    "subDiscount": 3,
+    "bizDiscount": 4,
+    "ptsPerKg": 1,
+    "earlyBonus": 5,
+    "redeemPts": 50,
+    "redeemKsh": 100,
+    "tierMoto": 30,
+    "tierJiko": 100,
+    "tradeIn": 150,
+    "tips": [
+      0,
+      20,
+      50,
+      100
+    ],
+    "riderFee": 100,
+    "priceDate": "15 Dec 2026",
+    "referral": 50
+  }
+}
